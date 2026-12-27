@@ -1,0 +1,70 @@
+<style>
+  .nw-lab {
+    min-height: 100vh;
+    padding: 56px 0;
+    background-color: var(--surface-bg);
+    color: var(--text-body);
+    display: flex;
+    align-items: center;
+  }
+
+  .nw-lab-card {
+    max-width: 720px;
+    margin: 0 auto;
+    background-color: var(--surface-card);
+    border: 1px solid var(--surface-border);
+    border-radius: 14px;
+    padding: 40px;
+    text-align: center;
+  }
+
+  .nw-lab-eyebrow {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--h2-color);
+    margin-bottom: 12px;
+  }
+
+  .nw-lab-card p {
+    color: var(--text-body);
+    font-size: 1.02rem;
+    max-width: 52ch;
+    margin: 0 auto 24px;
+  }
+
+  .nw-lab-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 18px;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    padding-top: 20px;
+    border-top: 1px solid var(--surface-border);
+  }
+
+  @media (max-width: 640px) {
+    .nw-lab-card {
+      padding: 28px 20px;
+    }
+  }
+</style>
+
+<section class="nw-lab">
+  <div class="container">
+    <div class="nw-lab-card">
+      <p class="nw-lab-eyebrow">Section Lab · Isolated Test Canvas</p>
+      <h1>Test new sections safely</h1>
+      <p>
+        Header and footer are hidden in Section Lab mode so you can design, review, and resize a single section before adding it to your live pages.
+      </p>
+      <div class="nw-lab-meta">
+        <span>Surface: custom</span>
+        <span aria-hidden="true">·</span>
+        <span>Section ID: LAB-01</span>
+        <span aria-hidden="true">·</span>
+        <span>Excluded from production build</span>
+      </div>
+    </div>
+  </div>
+</section>

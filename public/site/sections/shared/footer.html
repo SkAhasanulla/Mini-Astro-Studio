@@ -1,0 +1,62 @@
+<style>
+  .nw-footer {
+    background-color: var(--footer-bg);
+    color: var(--footer-text);
+    padding: 40px 0;
+    border-top: 1px solid var(--surface-border);
+  }
+
+  .nw-footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .nw-footer-brand {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 700;
+    color: #f8fafc;
+    margin-bottom: 4px;
+  }
+
+  .nw-footer-copy {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .nw-footer-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    font-size: 0.9rem;
+  }
+
+  .nw-footer-links a {
+    color: var(--text-muted);
+    transition: color 150ms ease;
+    white-space: nowrap;
+  }
+
+  .nw-footer-links a:hover {
+    color: #ffffff;
+  }
+</style>
+
+<footer class="nw-footer">
+  <div class="container nw-footer-inner">
+    <div>
+      <div class="nw-footer-brand">Northwind Studio</div>
+      <p class="nw-footer-copy">Built with pure HTML and CSS for fast static hosting.</p>
+    </div>
+    <nav class="nw-footer-links" aria-label="Footer navigation">
+      <a href="index.html" data-page-link="home">Home</a>
+      <a href="contact.html" data-page-link="contact">Contact</a>
+      <span aria-hidden="true">·</span>
+      <span>© 2026 Northwind Studio</span>
+    </nav>
+  </div>
+</footer>

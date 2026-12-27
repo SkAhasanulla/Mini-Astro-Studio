@@ -1,0 +1,90 @@
+<style>
+  .nw-highlights {
+    padding: var(--section-padding) 0;
+    background-color: var(--surface-bg);
+    color: var(--text-body);
+  }
+
+  .nw-section-head {
+    max-width: 60ch;
+    margin-bottom: 40px;
+  }
+
+  .nw-section-head p {
+    color: var(--text-muted);
+    font-size: 1.02rem;
+    margin: 0;
+  }
+
+  .nw-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .nw-card {
+    background-color: var(--surface-card);
+    border: 1px solid var(--surface-border);
+    border-radius: 10px;
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .nw-card-index {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .nw-card h3 {
+    margin: 0;
+    color: var(--h2-color);
+  }
+
+  .nw-card p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 820px) {
+    .nw-cards-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<section id="highlights" class="nw-highlights">
+  <div class="container">
+    <div class="nw-section-head">
+      <h2>Built for clarity and calm speed</h2>
+      <p>
+        This muted band sits directly below the dark hero banner to prove alternating surfaces work automatically with crisp contrast.
+      </p>
+    </div>
+
+    <div class="nw-cards-grid">
+      <article class="nw-card">
+        <span class="nw-card-index">01</span>
+        <h3>Easy Section Editing</h3>
+        <p>Every block lives in its own small HTML file inside public/site/sections/, so updates stay fast and safe.</p>
+      </article>
+
+      <article class="nw-card">
+        <span class="nw-card-index">02</span>
+        <h3>Automatic Surface Styles</h3>
+        <p>Change a single surface name in site.config.json and headings, body copy, and buttons stay legible.</p>
+      </article>
+
+      <article class="nw-card">
+        <span class="nw-card-index">03</span>
+        <h3>Clean Static Export</h3>
+        <p>The production builder strips all studio tools and outputs pure HTML and CSS ready for Cloudflare Pages.</p>
+      </article>
+    </div>
+  </div>
+</section>

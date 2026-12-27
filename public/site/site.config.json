@@ -1,0 +1,80 @@
+{
+  "siteMeta": {
+    "title": "Northwind Studio",
+    "description": "Fast, clean static websites built with pure HTML and CSS."
+  },
+  "enableAdmin": false,
+  "shared": [
+    {
+      "id": "SHARED-HEADER",
+      "name": "Site Header",
+      "file": "sections/shared/header.html",
+      "surface": "light",
+      "enabled": true
+    },
+    {
+      "id": "SHARED-FOOTER",
+      "name": "Site Footer",
+      "file": "sections/shared/footer.html",
+      "surface": "dark",
+      "enabled": true
+    }
+  ],
+  "pages": [
+    {
+      "slug": "home",
+      "label": "Home",
+      "title": "Home — Northwind Studio",
+      "output": "index.html",
+      "isLab": false,
+      "sections": [
+        {
+          "id": "HOME-01",
+          "name": "Hero Banner",
+          "file": "sections/home/01-hero.html",
+          "surface": "dark",
+          "enabled": true
+        },
+        {
+          "id": "HOME-02",
+          "name": "Feature Cards",
+          "file": "sections/home/02-highlights.html",
+          "surface": "muted",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "slug": "contact",
+      "label": "Contact",
+      "title": "Contact — Northwind Studio",
+      "output": "contact.html",
+      "isLab": false,
+      "sections": [
+        {
+          "id": "CONTACT-01",
+          "name": "Contact Info",
+          "file": "sections/contact/01-contact-info.html",
+          "surface": "light",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "slug": "lab",
+      "label": "Section Lab",
+      "title": "Section Lab — Testing Area",
+      "output": null,
+      "isLab": true,
+      "sections": [
+        {
+          "id": "LAB-01",
+          "name": "Section Lab Canvas",
+          "file": "sections/lab/01-sandbox.html",
+          "surface": "custom",
+          "enabled": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Mini-Astro Studio",
+  "description": "A lightweight, zero-bloat modular static website builder that runs live in the browser and compiles pure static HTML and CSS for Cloudflare Pages.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

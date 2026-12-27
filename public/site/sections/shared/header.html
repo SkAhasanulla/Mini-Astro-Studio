@@ -1,0 +1,139 @@
+<style>
+  .nw-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+    background-color: var(--header-bg);
+    color: var(--header-text);
+    border-bottom: 1px solid var(--surface-border);
+  }
+
+  .nw-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 68px;
+  }
+
+  .nw-brand {
+    font-family: var(--font-heading);
+    font-size: 1.12rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--header-text);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .nw-nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .nw-nav a {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
+    transition: color 150ms ease, border-color 150ms ease;
+  }
+
+  .nw-nav a:hover,
+  .nw-nav a.is-active {
+    color: var(--header-text);
+    border-bottom-color: var(--color-primary);
+  }
+
+  .nw-header-action {
+    flex-shrink: 0;
+  }
+
+  .nw-menu-btn {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--surface-border);
+    border-radius: 6px;
+    color: var(--header-text);
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .nw-drawer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-drawer);
+    background: var(--header-bg);
+    color: var(--header-text);
+    padding: 24px;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .nw-drawer.is-open {
+    display: flex;
+  }
+
+  .nw-drawer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--surface-border);
+  }
+
+  .nw-drawer a {
+    font-size: 1.25rem;
+    font-weight: 600;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--surface-border);
+  }
+
+  @media (max-width: 680px) {
+    .nw-nav,
+    .nw-header-action {
+      display: none;
+    }
+
+    .nw-menu-btn {
+      display: inline-flex;
+      align-items: center;
+    }
+  }
+</style>
+
+<header class="nw-header">
+  <div class="container nw-header-inner">
+    <a href="index.html" data-page-link="home" class="nw-brand">Northwind Studio</a>
+
+    <nav class="nw-nav" aria-label="Main navigation">
+      <a href="index.html" data-page-link="home">Home</a>
+      <a href="contact.html" data-page-link="contact">Contact</a>
+    </nav>
+
+    <a href="contact.html" data-page-link="contact" class="btn nw-header-action">Get in Touch</a>
+
+    <button type="button" class="nw-menu-btn" data-drawer-open aria-expanded="false" aria-label="Open menu">
+      Menu
+    </button>
+  </div>
+</header>
+
+<div class="nw-drawer" data-drawer aria-hidden="true">
+  <div class="nw-drawer-top">
+    <span class="nw-brand">Northwind Studio</span>
+    <button type="button" class="nw-menu-btn" style="display:inline-flex" data-drawer-close aria-label="Close menu">
+      Close
+    </button>
+  </div>
+  <a href="index.html" data-page-link="home">Home</a>
+  <a href="contact.html" data-page-link="contact">Contact</a>
+</div>

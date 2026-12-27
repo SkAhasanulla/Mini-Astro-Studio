@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini-Astro Studio</title>
+    <meta
+      name="description"
+      content="A lightweight, zero-bloat modular static website builder that compiles pure HTML and CSS for Cloudflare Pages."
+    />
+    <meta property="og:title" content="Mini-Astro Studio" />
+    <meta
+      property="og:description"
+      content="A lightweight, zero-bloat modular static website builder that compiles pure HTML and CSS for Cloudflare Pages."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #0b1120;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      body.studio-theme-light {
+        background: #e5e9f0;
+      }
+
+      #studio-shell {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 20;
+      }
+
+      #preview-workspace {
+        position: fixed;
+        top: 52px;
+        left: 0;
+        right: 28%;
+        bottom: 0;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        overflow: auto;
+        padding: 18px;
+        box-sizing: border-box;
+        transition: right 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      body.sidebar-collapsed #preview-workspace {
+        right: 0;
+      }
+
+      #preview-workspace.is-desktop {
+        padding: 0;
+      }
+
+      #preview-frame-wrap {
+        width: 100%;
+        height: 100%;
+        min-height: 480px;
+        background: #ffffff;
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+        transition: width 180ms cubic-bezier(0.16, 1, 0.3, 1);
+        overflow: hidden;
+        border-radius: 0;
+      }
+
+      #preview-workspace:not(.is-desktop) #preview-frame-wrap {
+        border-radius: 10px;
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        height: calc(100vh - 90px);
+      }
+
+      #preview-frame {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: #ffffff;
+      }
+
+      @media (max-width: 960px) {
+        #preview-workspace {
+          right: 0;
+        }
+      }
+    </style>
+  </head>
+  <body class="studio-theme-dark">
+    <main id="preview-workspace" class="is-desktop" aria-label="Live site preview">
+      <div id="preview-frame-wrap">
+        <iframe
+          id="preview-frame"
+          title="Client website live preview"
+        ></iframe>
+      </div>
+    </main>
+    <div id="studio-shell"></div>
+    <script type="module" src="./_engine/core/studio-boot.js"></script>
+  </body>
+</html>

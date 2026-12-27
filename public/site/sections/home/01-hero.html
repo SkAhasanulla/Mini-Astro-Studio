@@ -1,0 +1,114 @@
+<style>
+  .nw-hero {
+    padding: var(--section-padding) 0;
+    background-color: var(--surface-bg);
+    color: var(--text-body);
+  }
+
+  .nw-hero-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .nw-hero-kicker {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    margin-bottom: 14px;
+    letter-spacing: 0.01em;
+  }
+
+  .nw-hero-lead {
+    font-size: 1.12rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+    max-width: 54ch;
+    margin: 0 0 28px;
+  }
+
+  .nw-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .nw-hero-panel {
+    background-color: var(--surface-card);
+    border: 1px solid var(--surface-border);
+    border-radius: 12px;
+    padding: 28px;
+  }
+
+  .nw-hero-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+  }
+
+  .nw-hero-list li {
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--surface-border);
+  }
+
+  .nw-hero-list li:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .nw-hero-list strong {
+    display: block;
+    color: var(--h2-color);
+    font-size: 0.98rem;
+    margin-bottom: 4px;
+  }
+
+  .nw-hero-list span {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+
+  @media (max-width: 820px) {
+    .nw-hero-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+</style>
+
+<section class="nw-hero">
+  <div class="container nw-hero-grid">
+    <div>
+      <p class="nw-hero-kicker">Northwind Studio · Static Web Craft</p>
+      <h1>Clean websites built to load in a blink.</h1>
+      <p class="nw-hero-lead">
+        We craft simple, durable web pages using pure HTML and CSS. Every section stays easy to edit, easy to read, and ready to publish on Cloudflare Pages.
+      </p>
+      <div class="nw-hero-actions">
+        <a href="contact.html" data-page-link="contact" class="btn">Start a Project</a>
+        <a href="#highlights" class="btn btn-outline">See How It Works</a>
+      </div>
+    </div>
+
+    <aside class="nw-hero-panel" aria-label="Core advantages">
+      <ul class="nw-hero-list">
+        <li>
+          <strong>Zero Heavy Frameworks</strong>
+          <span>Pure HTML5 and CSS3 keep pages tiny and dependable for years.</span>
+        </li>
+        <li>
+          <strong>Smart Surface Contrast</strong>
+          <span>Switch any section between light, muted, dark, or brand colors with readable text.</span>
+        </li>
+        <li>
+          <strong>Simple Modular Sections</strong>
+          <span>Edit or swap one section file without risking the rest of your website.</span>
+        </li>
+      </ul>
+    </aside>
+  </div>
+</section>
