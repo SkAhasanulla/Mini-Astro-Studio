@@ -1,0 +1,24 @@
+[
+  {
+    "id": "P-01",
+    "title": "Welcome to the New Spring Semester",
+    "slug": "welcome-spring-semester",
+    "date": "2026-12-26",
+    "category": "Campus News",
+    "coverImage": "",
+    "excerpt": "Our spring term begins with updated science labs, new library hours, and guided campus tours for new families.",
+    "body": "We are excited to welcome returning students and new families for the upcoming spring semester.\n\nThis term features extended afternoon hours at the central library, fresh equipment in our robotics lab, and weekly study clinics led by faculty mentors. Please check the Notice Board for registration deadlines and orientation dates.",
+    "published": true
+  },
+  {
+    "id": "P-02",
+    "title": "Tips to Prepare Calmly for Final Exams",
+    "slug": "tips-prepare-final-exams",
+    "date": "2026-12-20",
+    "category": "Student Guide",
+    "coverImage": "",
+    "excerpt": "Simple daily study habits that help students stay organized, rest well, and enter exam week with confidence.",
+    "body": "Steady preparation always beats last-minute cramming.\n\nStart by reviewing one subject per day in short 40-minute blocks with brief breaks in between. Keep past class notes summarized on a single page, practice explaining key ideas out loud, and aim for a full night of sleep before each exam morning.",
+    "published": true
+  }
+]

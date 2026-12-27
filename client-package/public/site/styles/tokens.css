@@ -1,0 +1,122 @@
+/* Design Tokens & 5-Surface Contrast System */
+:root {
+  /* Core brand palette */
+  --color-primary: #1d4ed8;
+  --color-secondary: #0f172a;
+  --color-accent: #0ea5e9;
+
+  /* Default surface colors (light) */
+  --surface-bg: #ffffff;
+  --surface-card: #f8fafc;
+  --surface-border: #e2e8f0;
+
+  /* Typography colors */
+  --h1-color: #0f172a;
+  --h2-color: #0f172a;
+  --text-body: #334155;
+  --text-muted: #64748b;
+
+  /* Buttons */
+  --btn-bg: #1d4ed8;
+  --btn-bg-hover: #1e40af;
+  --btn-text: #ffffff;
+  --btn-radius: 8px;
+
+  /* Layout & spacing */
+  --container-width: 1120px;
+  --section-padding: clamp(56px, 7vw, 92px);
+
+  /* Header & footer defaults */
+  --header-bg: #ffffff;
+  --header-text: #0f172a;
+  --footer-bg: #0f172a;
+  --footer-text: #e2e8f0;
+
+  /* Font stacks (zero external CDN requests) */
+  --font-heading: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Layering stack */
+  --z-header: 900;
+  --z-drawer: 1000;
+}
+
+/* 1. Light surface (clean white background) */
+[data-surface="light"] {
+  --surface-bg: #ffffff;
+  --surface-card: #f8fafc;
+  --surface-border: #e2e8f0;
+  --h1-color: #0f172a;
+  --h2-color: #0f172a;
+  --text-body: #334155;
+  --text-muted: #64748b;
+  --btn-bg: #1d4ed8;
+  --btn-bg-hover: #1e40af;
+  --btn-text: #ffffff;
+  background-color: var(--surface-bg);
+  color: var(--text-body);
+}
+
+/* 2. Muted surface (soft cool tint for alternating rhythm) */
+[data-surface="muted"] {
+  --surface-bg: #f1f5f9;
+  --surface-card: #ffffff;
+  --surface-border: #cbd5e1;
+  --h1-color: #0f172a;
+  --h2-color: #0f172a;
+  --text-body: #334155;
+  --text-muted: #475569;
+  --btn-bg: #0f172a;
+  --btn-bg-hover: #1e293b;
+  --btn-text: #ffffff;
+  background-color: var(--surface-bg);
+  color: var(--text-body);
+}
+
+/* 3. Dark surface (high-contrast crisp light text) */
+[data-surface="dark"] {
+  --surface-bg: #0f172a;
+  --surface-card: #1e293b;
+  --surface-border: #334155;
+  --h1-color: #f8fafc;
+  --h2-color: #f8fafc;
+  --text-body: #e2e8f0;
+  --text-muted: #cbd5e1;
+  --btn-bg: #38bdf8;
+  --btn-bg-hover: #0ea5e9;
+  --btn-text: #0f172a;
+  background-color: var(--surface-bg);
+  color: var(--text-body);
+}
+
+/* 4. Brand surface (strong primary color backdrop) */
+[data-surface="brand"] {
+  --surface-bg: #1d4ed8;
+  --surface-card: #1e40af;
+  --surface-border: rgba(255, 255, 255, 0.24);
+  --h1-color: #ffffff;
+  --h2-color: #ffffff;
+  --text-body: #eff6ff;
+  --text-muted: #dbeafe;
+  --btn-bg: #ffffff;
+  --btn-bg-hover: #e2e8f0;
+  --btn-text: #1e3a8a;
+  background-color: var(--surface-bg);
+  color: var(--text-body);
+}
+
+/* 5. Custom surface (clean sandbox surface for Section Lab) */
+[data-surface="custom"] {
+  --surface-bg: #ecfeff;
+  --surface-card: #ffffff;
+  --surface-border: #a5f3fc;
+  --h1-color: #164e63;
+  --h2-color: #155e75;
+  --text-body: #0e7490;
+  --text-muted: #155e75;
+  --btn-bg: #0e7490;
+  --btn-bg-hover: #155e75;
+  --btn-text: #ffffff;
+  background-color: var(--surface-bg);
+  color: var(--text-body);
+}

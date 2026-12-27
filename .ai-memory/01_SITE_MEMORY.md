@@ -16,6 +16,8 @@ Source of truth: `public/site/site.config.json`
 | `public/site/content/events.json` | 3 campus events (`startDate`, `endDate`) powering auto `Upcoming`, `Running Now`, and `Completed` badges |
 | `public/site/content/forms.json` | Contact form routing (`web3forms` \| `formsubmit` \| `whatsapp` \| `both`), placeholders & dynamic fields |
 | `public/site/content/widgets.json` | Announcement popup timing/content and floating help contact desks |
+| `public/site/content/posts.json` | 2 sample English posts/articles managed via Client Admin (`id`, `title`, `slug`, `coverImage`, `published`) |
+| `public/site/assets/uploads/` | Target folder for browser-compressed WebP images uploaded via Client Admin |
 
 ## Client Runtimes (`public/site/scripts/`)
 - `public/site/scripts/site-runtime.js` — Menu hydration, 80% right-side mobile drawer, notice board rendering, and auto event status badges.

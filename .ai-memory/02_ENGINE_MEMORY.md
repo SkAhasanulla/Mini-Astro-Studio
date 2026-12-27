@@ -16,7 +16,8 @@ Do NOT modify any file listed here unless `[MODE: ENGINE-UPGRADE]` is active.
 | `_engine/core/panel-template.js` | Toolbar, clean 5-tab strip, tab header bar with right-edge `?` help & placeholders | Active (Step 4.5) |
 | `_engine/core/panel-shell.js` | Shadow DOM shell, toast alerts, tab-header help toggle & `registerTabModule()` | Active (Step 4.5) |
 | `_engine/core/studio-boot.js` | Entry point, module loader (`mod-01` to `mod-05`), `runFullHealthChecks` & shortcuts | Active (Step 4) |
-| `_engine/core/build.mjs` | Zero-dependency whitelist builder copying `content/`, `scripts/` & embedding enabled `widgets/` into `dist/` | Active (Step 4) |
+| `_engine/core/build.mjs` | Zero-dependency whitelist builder (`enableAdmin` -> `dist/admin/` + `_routes.json`, `--package-admin` flag) | Active (Step 5) |
+| `_engine/core/package-admin.mjs` | Generates clean `client-package/` with slim `build.mjs`, `functions/api/admin.js` & `ADMIN_SETUP.md` | Active (Step 5) |
 
 ## Active Studio Modules (`_engine/modules/`)
 
@@ -28,7 +29,12 @@ Do NOT modify any file listed here unless `[MODE: ENGINE-UPGRADE]` is active.
 | `_engine/modules/mod-03-xray.js` | Floating overlay | Shadow DOM X-Ray outlines, persistent Active Section highlight, click-to-select & 2-mode export | Active (Step 4.5) |
 | `_engine/modules/mod-04-lab.js` | `sections` (Lab mode) | Free-Style vs Current Theme toggle, Lab prompt & 2-mode export switch/menu | Active (Step 4.5) |
 | `_engine/modules/mod-04-forms.js` | `forms` | Form Router, Dynamic Fields Editor, `WDG-01` Popup & `WDG-02` Help live controls & downloads | Active (Step 4) |
-| `_engine/modules/mod-05-export.js` | `export` | Health Check runner (incl. `forms.json` & `widgets.json` checks), admin flag & downloads | Active (Step 4) |
+| `_engine/modules/mod-05-export.js` | `export` | Health Check runner, `enableAdmin` switch, `/admin` preview check, `ADMIN_SETUP.md` download | Active (Step 5) |
+
+## Separate Client Admin Zone (`client-admin/`)
+- `client-admin/app/` — `index.html`, `admin.css`, `js/api.js`, `image-compressor.js`, `tab-notices.js`, `tab-events.js`, `tab-posts.js`, `tab-menu-widgets.js`, `tab-forms-publish.js`, `app.js`.
+- `client-admin/api/admin.js` — Web Crypto HMAC-SHA256 Cloudflare Pages Function (`POST /api/admin`) with strict 6-file JSON allowlist & GitHub REST API commits.
+- `client-admin/ADMIN_SETUP.md` — 4-step Easy English Cloudflare Pages setup guide.
 
 ## Reserved Future Slots
 

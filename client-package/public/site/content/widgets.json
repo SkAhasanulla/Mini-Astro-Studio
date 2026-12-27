@@ -1,0 +1,44 @@
+{
+  "announcementPopup": {
+    "enabled": true,
+    "badge": "Admission Open",
+    "title": "2027 Session Enrollment",
+    "message": "Applications are now open for the upcoming academic year. Contact our office for details.",
+    "imageUrl": "",
+    "ctaLabel": "Go to Contact",
+    "ctaHref": "contact.html",
+    "delaySeconds": 4,
+    "showOncePerDay": true,
+    "autoCloseAfterDate": "2027-12-31",
+    "dismissLabel": "Close"
+  },
+  "floatingHelp": {
+    "enabled": true,
+    "position": "bottom-right",
+    "buttonLabel": "Help",
+    "greetingTitle": "Need Quick Help?",
+    "greetingSubtitle": "Reach the right desk directly.",
+    "contacts": [
+      {
+        "label": "Office Desk",
+        "role": "General Info",
+        "type": "whatsapp",
+        "value": "+8801700000001",
+        "message": "Hello, I have a general question."
+      },
+      {
+        "label": "Admission Support",
+        "role": "New Students",
+        "type": "whatsapp",
+        "value": "+8801700000002",
+        "message": "Hello, I need admission details."
+      },
+      {
+        "label": "Call Directly",
+        "role": "Mon–Sat, 9am–5pm",
+        "type": "tel",
+        "value": "+8801700000001"
+      }
+    ]
+  }
+}

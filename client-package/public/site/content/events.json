@@ -1,0 +1,26 @@
+[
+  {
+    "id": "E-01",
+    "title": "Winter Science & Robotics Fair",
+    "location": "Main Auditorium",
+    "summary": "Student teams showcase live science projects, solar models, and simple robotics demos for families.",
+    "startDate": "2026-12-24",
+    "endDate": "2026-12-30"
+  },
+  {
+    "id": "E-02",
+    "title": "Annual Open House & Campus Tour",
+    "location": "North Campus Courtyard",
+    "summary": "Prospective parents and students meet teachers, tour classrooms, and learn about spring programs.",
+    "startDate": "2027-01-20",
+    "endDate": "2027-01-22"
+  },
+  {
+    "id": "E-03",
+    "title": "Autumn Book Fair & Reading Day",
+    "location": "Central Library Hall",
+    "summary": "A three-day celebration of reading with local authors, book exchanges, and storytelling hours.",
+    "startDate": "2026-11-12",
+    "endDate": "2026-11-14"
+  }
+]

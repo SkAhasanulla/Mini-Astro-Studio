@@ -1,0 +1,46 @@
+{
+  "brand": {
+    "name": "Northwind Academy",
+    "mark": "NA",
+    "href": "index.html",
+    "page": "home"
+  },
+  "cta": {
+    "label": "Contact Us",
+    "href": "contact.html",
+    "page": "contact"
+  },
+  "items": [
+    {
+      "label": "Home",
+      "href": "index.html",
+      "page": "home"
+    },
+    {
+      "label": "Notices",
+      "href": "#notices"
+    },
+    {
+      "label": "Events",
+      "href": "#events"
+    },
+    {
+      "label": "Academic",
+      "children": [
+        {
+          "label": "Class Calendar",
+          "href": "#events"
+        },
+        {
+          "label": "Latest Notices",
+          "href": "#notices"
+        }
+      ]
+    },
+    {
+      "label": "Contact",
+      "href": "contact.html",
+      "page": "contact"
+    }
+  ]
+}

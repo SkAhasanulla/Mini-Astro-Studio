@@ -1,10 +1,12 @@
 // Zero-dependency Node.js Whitelist Production Builder for Cloudflare Pages.
-// Run with: node _engine/core/build.mjs
+// Run with: node _engine/core/build.mjs  (or add --package-admin)
 import fs from 'node:fs';
 import path from 'node:path';
+import { buildClientPackage } from './package-admin.mjs';
 
 const ROOT_DIR = process.cwd();
 const SITE_DIR = path.join(ROOT_DIR, 'public', 'site');
+const ADMIN_APP_DIR = path.join(ROOT_DIR, 'client-admin', 'app');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 const CONFIG_PATH = path.join(SITE_DIR, 'site.config.json');
 
@@ -103,6 +105,7 @@ function buildStaticSite() {
   );
   copyFolderIfExists(path.join(SITE_DIR, 'content'), path.join(DIST_DIR, 'content'));
   copyFolderIfExists(path.join(SITE_DIR, 'scripts'), path.join(DIST_DIR, 'scripts'));
+  copyFolderIfExists(path.join(SITE_DIR, 'assets'), path.join(DIST_DIR, 'assets'));
 
   const headerMeta = config.shared?.find((s) => s.id === 'SHARED-HEADER' && s.enabled);
   const footerMeta = config.shared?.find((s) => s.id === 'SHARED-FOOTER' && s.enabled);
@@ -126,9 +129,16 @@ function buildStaticSite() {
     console.log(`[build] Generated dist/${page.output}`);
   }
 
-  // Step 5 Hook: Client Admin Dashboard inclusion flag.
+  // Step 5: Client Admin Dashboard inclusion flag.
   if (config.enableAdmin === true) {
-    console.log('[build] Admin hook enabled — reserved for Step 5 (client-admin/).');
+    if (fs.existsSync(ADMIN_APP_DIR)) {
+      copyFolderIfExists(ADMIN_APP_DIR, path.join(DIST_DIR, 'admin'));
+      const routesJson = { version: 1, include: ['/api/*'], exclude: [] };
+      fs.writeFileSync(path.join(DIST_DIR, '_routes.json'), JSON.stringify(routesJson, null, 2) + '\n', 'utf8');
+      console.log('[build] Copied client-admin/app/ -> dist/admin/ and wrote dist/_routes.json.');
+    } else {
+      console.log('[build] Admin enabled, but client-admin/app/ was not found.');
+    }
   } else {
     console.log('[build] Admin dashboard skipped (enableAdmin: false).');
   }
@@ -136,4 +146,8 @@ function buildStaticSite() {
   console.log('[build] Done. Pure static site ready in dist/ for Cloudflare Pages.');
 }
 
-buildStaticSite();
+if (process.argv.includes('--package-admin')) {
+  buildClientPackage(ROOT_DIR);
+} else {
+  buildStaticSite();
+}

@@ -49,13 +49,29 @@
 - Evenly spaced the 5 sidebar tabs (`flex: 1; min-width: 0; overflow: hidden;`) in `panel-styles.js`/`panel-template.js` and moved the `?` help button cleanly onto the right edge of the active tab's top header bar inside `panel-shell.js`.
 - Noted harmless external notices: the Chrome extension `window.fetch` error (`hoklmmgfnpapgjgcpechhaamimifchmp/frame_ant/frame_ant.js`) and the `vite.config.ts` `__dirname` notice are outside Mini-Astro Studio code.
 
+## Step 5 — Separate Client Admin Dashboard, WebP Compressor & Dual Packager (Completed)
+- Created `public/site/content/posts.json` with 2 clean English sample posts (existing `public/site/sections/*` left untouched).
+- Built separate responsive Light/Dark Client Admin app inside `client-admin/app/` (`index.html`, `admin.css`, `js/api.js`, `image-compressor.js`, `tab-notices.js`, `tab-events.js`, `tab-posts.js`, `tab-menu-widgets.js`, `tab-forms-publish.js`, `app.js`).
+- Added safe **Preview Demo Mode** (enabled strictly when `/api/admin` is unreachable / 404 / non-JSON) saving locally to `localStorage` so non-technical users can test all 5 tabs inside AI Studio preview without affecting real Cloudflare auth.
+- Built zero-dependency browser `<canvas>` WebP auto-compressor resizing photos (1400px/1000px max) with step-down quality (`0.82` -> `0.62`) aiming for ~100–150 KB and sanitized filenames (`[a-z0-9-]`).
+- Built Web Crypto HMAC-SHA256 Cloudflare Pages Function `client-admin/api/admin.js` (zero Node `crypto`, constant-time comparisons, `HttpOnly; SameSite=Strict` cookie + `Secure` on HTTPS, `Origin` check, UTF-8 safe base64 helpers, `User-Agent` header, strict 6-file JSON allowlist, and `assets/uploads/` 500 KB max image validation).
+- Added `_engine/core/package-admin.mjs` and upgraded `_engine/core/build.mjs`: default build handles `enableAdmin` (`dist/admin/` + `dist/_routes.json` when `true`, pure static when `false`); `--package-admin` outputs clean `client-package/` with `functions/api/admin.js`, slim standalone `build.mjs`, and `ADMIN_SETUP.md`.
+- Updated `_engine/modules/mod-05-export.js` with Step 5 copy, **`👁️ Open /admin Preview`** probe link, and **`⬇️ Download ADMIN_SETUP.md`**.
+- Created `client-admin/ADMIN_SETUP.md` and updated `client-admin/README.md`, `01_SITE_MEMORY.md`, `02_ENGINE_MEMORY.md`, and `docs/USER_GUIDE.md`.
+
 ## Planned Polish Backlog
 1. `[DONE]` Export 2-mode fix in `export-helper.js`, `mod-03-xray.js`, `mod-03-sections.js` & `mod-04-lab.js`: `Vault Snippet (.html)` vs `Standalone Preview (.html)` embedding `tokens.css`, `base.css`, and `data-surface="..."`.
 2. `[DONE]` Active Section clarity in `mod-03-sections.js` & `mod-03-xray.js`: persistent highlight in both sidebar list and preview canvas, plus 1-line `purpose` text from `site.config.json`.
 3. `[DONE]` Sidebar tab edge spacing in `panel-shell.js`, `panel-template.js` & `panel-styles.js`: evenly spaced 5-tab bar and `?` help moved into active tab header bar.
+
+## Optional Future Upgrades
+- `_engine/modules/mod-06-github.js`: Direct GitHub repo push/sync helper from Studio.
+- `HOME-04: Latest Posts`: Public homepage section rendering published articles from `public/site/content/posts.json`.
+- Live Cloudflare Pages deployment test with real environment variables (`ADMIN_USER`, `ADMIN_PASS`, `SESSION_SECRET`, `GITHUB_TOKEN`, `GITHUB_REPO`).
 
 ## Lessons Learned
 - Suppressing the Step 1 CSS pseudo-badge (`body.studio-xray [data-sec]::before`) via an injected `<style id="studio-xray-suppress">` inside `mod-03-xray.js` prevents duplicate badges while keeping `public/site/styles/base.css` untouched and keeping exported section HTML clean.
 - Skipping full Shadow DOM shell redraws on lightweight health, draft token, `exportFormat`, and `activeSectionId` updates preserves keyboard focus, color-picker focus, and sidebar scroll position.
 - Using event delegation for `[data-page-link]` in `preview-loader.js` ensures dynamically hydrated menu items from `menu.json` continue switching Studio pages cleanly without re-binding.
 - Reusing a single floating Shadow DOM overlay (`mod-03-xray.js`) for both full X-Ray mode and persistent Active Section outlines avoids injecting temporary inline styles into client DOM nodes.
+- Checking `content-type: application/json` in `client-admin/app/js/api.js` prevents SPA fallback HTML responses from being mistaken for a live `/api/admin` endpoint during local preview.

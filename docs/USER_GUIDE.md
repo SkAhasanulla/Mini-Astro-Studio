@@ -154,3 +154,25 @@ This creates pure static files inside `dist/`:
 All `_engine/`, `lab/`, `docs/`, and `.ai-memory/` files are stripped automatically.
 
 > ⚠️ **Important:** Always verify the `Health OK` badge in the top toolbar before running a production build.
+
+---
+
+## 🔐 Client Admin Dashboard & Dual Delivery (Step 5)
+
+Mini-Astro Studio supports **two clean delivery options** for clients:
+
+1. **Static Only (`enableAdmin: false`)** — Run `node _engine/core/build.mjs`. Ships pure HTML/CSS/JS inside `dist/` with **zero** admin files.
+2. **Site + Admin Package (`enableAdmin: true`)** — Run `node _engine/core/build.mjs --package-admin`. Creates a clean `client-package/` folder ready for Cloudflare Pages:
+   - `public/site/` (website design + `notices.json`, `events.json`, `posts.json`, `menu.json`, `widgets.json`, `forms.json`)
+   - `client-admin/app/` (non-developer Light/Dark dashboard with 5 tabs and Auto WebP photo compressor)
+   - `functions/api/admin.js` (secure login & GitHub save API)
+   - `build.mjs` (slim standalone builder — zero Studio files!)
+   - `ADMIN_SETUP.md` (4-step Cloudflare Pages deployment guide)
+
+> 💡 **Tip:** Open **`Tab 5 → Export`** and click **`👁️ Open /admin Preview`** to try all 5 admin tabs in **Preview Demo Mode** right inside your browser (local `localStorage` only).
+
+> ⚠️ **Important:** Never hardcode passwords or GitHub tokens in any file. Set `ADMIN_USER`, `ADMIN_PASS`, `SESSION_SECRET`, `GITHUB_TOKEN`, and `GITHUB_REPO` inside Cloudflare Pages Environment Variables.
+
+📸 **[Screenshot: Client Admin Dashboard showing Notices, Events live status badges, and Posts WebP upload]**
+
+📸 **[Screenshot: Export tab showing Include Client Admin Panel toggle, Open /admin Preview, and ADMIN_SETUP.md download]**

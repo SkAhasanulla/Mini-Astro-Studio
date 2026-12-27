@@ -1,0 +1,21 @@
+{
+  "formId": "contact",
+  "provider": "both",
+  "destinationEmail": "admissions@example.edu",
+  "web3formsKey": "YOUR_WEB3FORMS_ACCESS_KEY",
+  "whatsappNumber": "+8801700000000",
+  "subject": "New Website Inquiry",
+  "formTitle": "Send Us a Message",
+  "formSubtitle": "Ask about admissions, class schedules, or campus visits. We reply quickly.",
+  "submitLabel": "Send Email Inquiry",
+  "whatsappButtonLabel": "Send via WhatsApp",
+  "successMessage": "Thank you! Your inquiry has been sent. We will reply soon.",
+  "errorMessage": "Sorry, we could not send your message right now. Please try WhatsApp or email directly.",
+  "fields": [
+    { "name": "fullName", "label": "Full Name", "type": "text", "placeholder": "Your full name", "required": true, "width": "half" },
+    { "name": "phone", "label": "Phone Number", "type": "tel", "placeholder": "+880 1700-000000", "required": true, "width": "half" },
+    { "name": "email", "label": "Email Address", "type": "email", "placeholder": "you@example.com", "required": true, "width": "half" },
+    { "name": "subjectClass", "label": "Subject / Class", "type": "text", "placeholder": "e.g., Grade 6 Admission", "required": false, "width": "half" },
+    { "name": "message", "label": "Message", "type": "textarea", "placeholder": "Write your question here...", "required": true, "width": "full" }
+  ]
+}

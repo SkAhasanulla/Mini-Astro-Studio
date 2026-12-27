@@ -116,7 +116,12 @@ function renderExportTab(container, state) {
           <strong>Include Client Admin Panel</strong>
           <label class="sec-toggle"><input type="checkbox" data-admin-toggle ${state.enableAdminDraft ? 'checked' : ''} />${state.enableAdminDraft ? 'ON' : 'OFF'}</label>
         </div>
-        <p><strong>OFF = Static Only</strong> (pure <code>dist/</code> HTML/CSS for Cloudflare Pages).<br/><strong>ON = Site + Admin Package</strong> (<code>public/site/</code> + <code>client-admin/</code> in Step 5).</p>
+        <p><strong>OFF = Static Only</strong> (pure <code>dist/</code> HTML/CSS/JS).<br/><strong>ON = Site + Admin Package</strong> (adds <code>dist/admin/</code>, <code>_routes.json</code>, or run <code>node _engine/core/build.mjs --package-admin</code> for <code>client-package/</code>).</p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-sm btn-accent" data-open-admin>👁️ Open /admin Preview</button>
+          <button type="button" class="btn btn-sm" data-dl-admin-guide>⬇️ Download ADMIN_SETUP.md</button>
+        </div>
+        <div class="note-box" data-admin-note hidden></div>
       </div>
       <div class="card control-group">
         <h3>Download & Apply Drafts</h3>
@@ -127,10 +132,10 @@ function renderExportTab(container, state) {
         </div>
       </div>
       <div class="card control-group">
-        <h3>Future Export Hooks</h3>
-        <div class="issue-item"><strong>Export Static Site (ZIP)</strong><span>Planned — bundles clean dist/ files.</span></div>
-        <div class="issue-item"><strong>Export Site + Admin (ZIP)</strong><span>Planned — reserved for Step 5.</span></div>
-        <div class="issue-item"><strong>Push to Client GitHub (mod-06-github.js)</strong><span>Planned — direct repo sync helper.</span></div>
+        <h3>Delivery &amp; Future Hooks</h3>
+        <div class="issue-item"><strong>Package Site + Admin</strong><span>Run <code>node _engine/core/build.mjs --package-admin</code> to generate <code>client-package/</code>.</span></div>
+        <div class="issue-item"><strong>Export Static Site (ZIP)</strong><span>Planned — browser ZIP helper for dist/ files.</span></div>
+        <div class="issue-item"><strong>Push to Client GitHub (mod-06-github.js)</strong><span>Planned — direct repo sync from Studio.</span></div>
       </div>
     </div>
   `;
@@ -138,15 +143,31 @@ function renderExportTab(container, state) {
   const on = (sel, evt, fn) => container.querySelector(sel)?.addEventListener(evt, fn);
   on('[data-run-health]', 'click', async () => { await runFullHealthChecks(getState()); renderExportTab(container, getState()); });
   on('[data-admin-toggle]', 'change', (e) => setEnableAdminDraft(e.target.checked));
-  on('[data-dl-tokens]', 'click', () => {
-    const s = getState();
-    downloadFile('tokens.css', buildTokensCss(s.baseTokensCss, s.draftTokens), 'text/css;charset=utf-8');
+  on('[data-open-admin]', 'click', async () => {
+    const note = container.querySelector('[data-admin-note]');
+    const url = './client-admin/app/index.html';
+    try {
+      const res = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+      note.innerHTML = res.ok
+        ? `Admin preview is ready! Open <a href="${url}" target="_blank" rel="noopener" style="color:var(--st-accent);font-weight:700;">${url}</a> to test Demo Mode.`
+        : 'Open client-admin/app/index.html locally or deploy client-package/ to Cloudflare Pages.';
+    } catch {
+      note.textContent = 'Direct preview of client-admin/ is blocked outside public/. Open client-admin/app/index.html locally or deploy client-package/.';
+    }
+    note.hidden = false;
   });
+  on('[data-dl-admin-guide]', 'click', async () => {
+    try {
+      const res = await fetch('./client-admin/ADMIN_SETUP.md', { cache: 'no-store' });
+      if (!res.ok) throw new Error('missing');
+      downloadFile('ADMIN_SETUP.md', await res.text(), 'text/markdown;charset=utf-8');
+    } catch {
+      downloadFile('ADMIN_SETUP.md', '# Client Admin Setup\nOpen client-admin/ADMIN_SETUP.md in the project folder.\n', 'text/markdown;charset=utf-8');
+    }
+  });
+  on('[data-dl-tokens]', 'click', () => { const s = getState(); downloadFile('tokens.css', buildTokensCss(s.baseTokensCss, s.draftTokens), 'text/css;charset=utf-8'); });
   on('[data-dl-config]', 'click', () => downloadFile('site.config.json', buildConfigJson(getState()), 'application/json;charset=utf-8'));
-  on('[data-copy-cfg-prompt]', 'click', () => copyText(
-    `[MODE: SITE-EDIT | STRICT FIREWALL]\nTarget ONLY: public/site/site.config.json\nSet "enableAdmin": ${Boolean(getState().enableAdminDraft)} and save updated section settings.`,
-    'Copied Apply Config Prompt!'
-  ));
+  on('[data-copy-cfg-prompt]', 'click', () => copyText(`[MODE: SITE-EDIT | STRICT FIREWALL]\nTarget ONLY: public/site/site.config.json\nSet "enableAdmin": ${Boolean(getState().enableAdminDraft)} and save updated section settings.`, 'Copied Apply Config Prompt!'));
 }
 
 export function initExportModule() {
