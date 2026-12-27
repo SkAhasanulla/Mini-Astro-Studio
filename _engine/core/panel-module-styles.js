@@ -103,4 +103,48 @@ export const PANEL_MODULE_STYLES = `
 .switch-row {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
 }
+.sec-item.is-active-sec {
+  border-color: var(--st-accent); border-left: 3px solid var(--st-accent);
+  background: var(--st-accent-bg);
+}
+.sec-item[data-card-id] { cursor: pointer; transition: border-color 140ms ease, background 140ms ease; }
+.sec-item[data-card-id]:hover { border-color: var(--st-accent); }
+.sec-purpose { margin: 0; font-size: 11px; line-height: 1.4; color: var(--st-muted); }
+.sec-head-badges { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.badge-active { background: var(--st-accent); color: #0f172a; }
+.studio-root.theme-light .badge-active { color: #ffffff; }
+.export-switch {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px;
+  border-radius: 7px; border: 1px solid var(--st-border); background: var(--st-bg);
+}
+.export-switch-label {
+  font-size: 10.5px; font-weight: 600; color: var(--st-muted); padding: 0 4px 0 6px;
+}
+.export-pill {
+  height: 22px; padding: 0 8px; border-radius: 5px; border: 0; background: transparent;
+  color: var(--st-muted); font-family: inherit; font-size: 10.5px; font-weight: 700; cursor: pointer;
+}
+.export-pill:hover { color: var(--st-text); }
+.export-pill.is-active { background: var(--st-accent-bg); color: var(--st-accent); }
+.exp-menu {
+  position: fixed; z-index: 120; width: 232px; padding: 6px; border-radius: 9px;
+  background: #16233d; border: 1px solid #38bdf8; box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+  display: flex; flex-direction: column; gap: 4px; pointer-events: auto;
+}
+.exp-menu.is-light { background: #ffffff; border-color: #1d4ed8; box-shadow: 0 14px 32px rgba(15, 23, 42, 0.2); }
+.exp-menu-item {
+  width: 100%; text-align: left; padding: 8px 10px; border-radius: 6px;
+  border: 1px solid transparent; background: transparent; color: #e2e8f0;
+  font-family: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 2px;
+}
+.exp-menu.is-light .exp-menu-item { color: #0f172a; }
+.exp-menu-item strong { font-size: 12px; font-weight: 700; }
+.exp-menu-sub { font-size: 10.5px; color: #94a3b8; }
+.exp-menu.is-light .exp-menu-sub { color: #475569; }
+.exp-menu-item:hover, .exp-menu-item.is-default {
+  background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.45);
+}
+.exp-menu.is-light .exp-menu-item:hover, .exp-menu.is-light .exp-menu-item.is-default {
+  background: rgba(29, 78, 216, 0.1); border-color: rgba(29, 78, 216, 0.4);
+}
 `;

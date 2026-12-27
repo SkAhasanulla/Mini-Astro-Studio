@@ -92,39 +92,47 @@ export function renderTabsMarkup(activeTab) {
     <nav class="tabs" role="tablist" aria-label="Studio tools">
       ${STUDIO_TABS.map(
         (tab) => `
-          <div class="tab-wrap">
-            <button
-              type="button"
-              role="tab"
-              aria-selected="${tab.id === activeTab}"
-              class="tab ${tab.id === activeTab ? 'is-active' : ''}"
-              data-action="tab"
-              data-value="${tab.id}"
-            >${tab.label}</button>
-            <button
-              type="button"
-              class="help-btn"
-              data-action="help"
-              data-value="${tab.id}"
-              title="${tab.help}"
-              aria-label="Help for ${tab.label}"
-            >?</button>
-          </div>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${tab.id === activeTab}"
+            class="tab ${tab.id === activeTab ? 'is-active' : ''}"
+            data-action="tab"
+            data-value="${tab.id}"
+            title="${tab.label} tools"
+          >${tab.label}</button>
         `
       ).join('')}
     </nav>
   `;
 }
 
-export function renderPlaceholderTab(tab, state, showHelp) {
+export function renderTabHeaderMarkup(tab, showHelp) {
+  return `
+    <div class="panel-head">
+      <h2 class="panel-title">${tab.label}</h2>
+      <button
+        type="button"
+        class="help-btn${showHelp ? ' is-active' : ''}"
+        data-action="help"
+        data-value="${tab.id}"
+        aria-expanded="${showHelp}"
+        aria-label="Help for ${tab.label}"
+        title="Show quick help for ${tab.label}"
+      >?</button>
+    </div>
+    ${showHelp ? `<div class="tooltip-box" role="note">${tab.help}</div>` : ''}
+  `;
+}
+
+export function renderPlaceholderTab(tab, state) {
   const activePage = state.siteConfig?.pages?.find((p) => p.slug === state.page);
   const sectionCount = activePage?.sections?.length ?? 0;
 
   return `
-    ${showHelp ? `<div class="tooltip-box" role="note">${tab.help}</div>` : ''}
     <div class="card">
       <h3>${tab.label} Controls</h3>
-      <p>Ready for Step 2 module hook (${tab.moduleSlot}). This area will mount live controls automatically using registerTabModule('${tab.id}', renderFn).</p>
+      <p>Ready for module hook (${tab.moduleSlot}). This area mounts live controls automatically using registerTabModule('${tab.id}', renderFn).</p>
     </div>
     <div class="card">
       <div class="meta-row">

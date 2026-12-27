@@ -44,13 +44,18 @@ Open the **`Theme`** tab in the right sidebar to preview brand colors instantly 
 
 ---
 
-## 🔍 Interactive X-Ray Overlay & Safe Export (`Ctrl+Shift+D`)
+## 🔍 Active Section, X-Ray Overlay & 2-Mode Export (Step 4.5)
 
-Press **`Ctrl+Shift+D`** (or click **`X-Ray`** in the top toolbar) to show a floating inspector over every section:
-- Displays `[ID: Name]`, file path, and current surface label.
-- Click **`🛡️ Safe Prompt`** to copy a locked prompt that edits **only that one section file**.
-- Click **`⬇️ Export`** to download a clean, reusable `.html` section file with no Studio or X-Ray code inside.
-- Press **`Ctrl+Shift+T`** at any time to hide or show the right Studio sidebar.
+- **Active Section Highlight:** Every section card in **`Sections`** shows its 1-line Easy English purpose right beneath the file path. Click any card (or click a section while **`X-Ray`** is on) to smoothly scroll to it and highlight it with an **`Active`** badge in both the sidebar and the live preview canvas. Press the tiny **`×`** on the preview label to clear the highlight anytime.
+- **Interactive X-Ray (`Ctrl+Shift+D`):** Shows dashed outlines, `[ID: Name]`, file path, surface badge, **`🛡️ Safe Prompt`**, and **`⬇️ Export`** chips over every section. Press **`Ctrl+Shift+T`** to hide or show the right Studio sidebar.
+- **Cleaner Tab Header Help (`?`):** All 5 tabs (`Theme`, `Layout`, `Sections`, `Forms`, `Export`) are evenly spaced, and the **`?`** help button sits neatly inside the top header of the active tab.
+- **2-Mode Export (`⬇️ Export`):** Use the compact **`Export: [Preview] [Vault]`** switch in **`Sections`** or **`Section Lab`**, then click any **`⬇️ Export`** button to choose:
+  - **`Standalone Preview (.html)`:** Complete styled web page with your current `tokens.css` colors, `base.css`, and `data-surface="..."` included (double-click to open directly in any browser; widgets open visibly inside a clean preview card).
+  - **`Vault Snippet (.html)`:** Clean reusable HTML + CSS snippet keeping `var(--token, fallback)` variables for pasting into future client sites.
+
+> 💡 **Tip:** The compact export menu closes automatically when you click outside or press **`Escape`**.
+
+📸 **[Screenshot: Sections tab showing Active card highlight, purpose line, 2-mode export menu, and evenly spaced tabs]**
 
 📸 **[Screenshot: Floating X-Ray inspector overlay showing dashed outlines and action chips]**
 

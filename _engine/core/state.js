@@ -3,6 +3,7 @@ import { emit } from './bus.js';
 
 const THEME_STORAGE_KEY = 'mini-astro-studio-theme';
 const DRAFT_TOKENS_KEY = 'mini-astro-draft-tokens';
+const EXPORT_FORMAT_KEY = 'mini-astro-export-format';
 
 function readStorage(key, fallback) {
   try {
@@ -47,6 +48,8 @@ const store = {
   sectionDrafts: {}, // { [pageSlug]: { order?: string[], items?: { [id]: { enabled?, surface? } } } }
   labThemeLock: false,
   enableAdminDraft: false,
+  exportFormat: readStorage(EXPORT_FORMAT_KEY, 'preview') === 'vault' ? 'vault' : 'preview',
+  activeSectionId: null,
   healthStatus: 'ok', // 'ok' | 'warning' | 'error'
   healthMessage: 'Health OK',
   healthIssues: [],
@@ -67,6 +70,9 @@ export function setState(patch, eventName = 'state:change') {
   }
   if (patch.draftTokens) {
     writeStorage(DRAFT_TOKENS_KEY, JSON.stringify(store.draftTokens));
+  }
+  if (patch.exportFormat) {
+    writeStorage(EXPORT_FORMAT_KEY, store.exportFormat);
   }
 
   emit(eventName, { state: getState(), prev, patch });
@@ -143,6 +149,17 @@ export function setLabThemeLock(locked) {
 
 export function setEnableAdminDraft(enabled) {
   setState({ enableAdminDraft: Boolean(enabled) }, 'admin:toggle');
+}
+
+export function setExportFormat(format) {
+  const next = format === 'vault' ? 'vault' : 'preview';
+  setState({ exportFormat: next }, 'export:format');
+}
+
+export function setActiveSection(sectionId, scroll = false) {
+  const next = sectionId || null;
+  store.activeSectionId = next;
+  emit('section:active', { id: next, scroll, state: getState() });
 }
 
 export function setHealth(status, message, error = null, issues = []) {

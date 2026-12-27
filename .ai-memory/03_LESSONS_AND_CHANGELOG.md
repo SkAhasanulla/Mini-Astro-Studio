@@ -39,12 +39,23 @@
 - Created `_engine/modules/mod-04-forms.js` (Tab 4 Forms & Widgets live draft editor, dynamic fields add/remove/required toggle, live popup/help preview buttons, downloads, Safe Prompts).
 - Updated `_engine/core/preview-loader.js` (`#site-widgets-root`, injects `forms-runtime.js` & `widgets-runtime.js`), `_engine/core/studio-boot.js` (loads `mod-04-forms.js` & `runFullHealthChecks`), `_engine/modules/mod-03-sections.js` (live `WDG-01`/`WDG-02` list), `_engine/modules/mod-05-export.js` (removed temporary Tab 4 card + added `forms.json`/`widgets.json` health checks), and `_engine/core/build.mjs` (embeds enabled widgets and links both new runtimes in `dist/`).
 
+## Step 4.5 — Quick Polish Pass (Completed)
+- Created `_engine/core/export-helper.js` shared by `mod-03-sections.js`, `mod-03-xray.js`, and `mod-04-lab.js` with 2 export modes:
+  - **Standalone Preview (.html):** Full `<!DOCTYPE html>` file embedding live `tokens.css` (with Studio draft overrides), `base.css`, and `<div data-surface="...">` (or a visible preview shell for `WDG-01`/`WDG-02`).
+  - **Vault Snippet (.html):** Clean reusable HTML + scoped `<style>` keeping `var(--token, fallback)` variables and metadata comments.
+- Added `exportFormat` (`localStorage` persisted, default `"preview"`) and `activeSectionId` (broadcast via `bus.js`) in `_engine/core/state.js`.
+- Added compact `Export: [Preview] [Vault]` pill switch in `Sections` and `Section Lab` controls, plus a 2-option Shadow DOM export menu closing on outside click or `Escape`.
+- Added 1-line Easy English `purpose` text beneath every section file path in `mod-03-sections.js`, plus persistent Active Section highlight in both sidebar (`.is-active-sec` + `Active` pill badge) and preview canvas (`Active: ID · Name` + `×` clear button in `mod-03-xray.js`).
+- Evenly spaced the 5 sidebar tabs (`flex: 1; min-width: 0; overflow: hidden;`) in `panel-styles.js`/`panel-template.js` and moved the `?` help button cleanly onto the right edge of the active tab's top header bar inside `panel-shell.js`.
+- Noted harmless external notices: the Chrome extension `window.fetch` error (`hoklmmgfnpapgjgcpechhaamimifchmp/frame_ant/frame_ant.js`) and the `vite.config.ts` `__dirname` notice are outside Mini-Astro Studio code.
+
 ## Planned Polish Backlog
-1. Export 2-mode fix in `mod-03-xray.js` / `mod-03-sections.js`: `Vault Snippet (.html)` vs `Standalone Preview (.html)` embedding `tokens.css`, `base.css`, and `data-surface="..."` so exported HTML renders styled when opened standalone.
-2. Active Section clarity in `mod-03-sections.js`: highlight the currently selected section clearly in both list and canvas, and display each section's `purpose` field from `site.config.json`.
-3. Sidebar tab edge spacing check for the rightmost `Export ?` tab in `panel-shell.js`.
+1. `[DONE]` Export 2-mode fix in `export-helper.js`, `mod-03-xray.js`, `mod-03-sections.js` & `mod-04-lab.js`: `Vault Snippet (.html)` vs `Standalone Preview (.html)` embedding `tokens.css`, `base.css`, and `data-surface="..."`.
+2. `[DONE]` Active Section clarity in `mod-03-sections.js` & `mod-03-xray.js`: persistent highlight in both sidebar list and preview canvas, plus 1-line `purpose` text from `site.config.json`.
+3. `[DONE]` Sidebar tab edge spacing in `panel-shell.js`, `panel-template.js` & `panel-styles.js`: evenly spaced 5-tab bar and `?` help moved into active tab header bar.
 
 ## Lessons Learned
 - Suppressing the Step 1 CSS pseudo-badge (`body.studio-xray [data-sec]::before`) via an injected `<style id="studio-xray-suppress">` inside `mod-03-xray.js` prevents duplicate badges while keeping `public/site/styles/base.css` untouched and keeping exported section HTML clean.
-- Skipping full Shadow DOM shell redraws on lightweight health/draft token updates preserves keyboard and color-picker focus while dragging sliders or colors.
+- Skipping full Shadow DOM shell redraws on lightweight health, draft token, `exportFormat`, and `activeSectionId` updates preserves keyboard focus, color-picker focus, and sidebar scroll position.
 - Using event delegation for `[data-page-link]` in `preview-loader.js` ensures dynamically hydrated menu items from `menu.json` continue switching Studio pages cleanly without re-binding.
+- Reusing a single floating Shadow DOM overlay (`mod-03-xray.js`) for both full X-Ray mode and persistent Active Section outlines avoids injecting temporary inline styles into client DOM nodes.

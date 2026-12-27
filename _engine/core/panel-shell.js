@@ -5,6 +5,7 @@ import { PANEL_STYLES } from './panel-styles.js';
 import {
   STUDIO_TABS,
   renderPlaceholderTab,
+  renderTabHeaderMarkup,
   renderTabsMarkup,
   renderToolbarMarkup
 } from './panel-template.js';
@@ -47,17 +48,26 @@ function renderPanelBody(state) {
   const tabMeta = STUDIO_TABS.find((t) => t.id === state.activeTab) || STUDIO_TABS[0];
   const customRenderer = tabModules.get(tabMeta.id);
   const showHelp = openHelpTab === tabMeta.id;
+  const headerHtml = renderTabHeaderMarkup(tabMeta, showHelp);
 
   if (customRenderer) {
-    bodyEl.innerHTML = showHelp
-      ? `<div class="tooltip-box" role="note">${tabMeta.help}</div><div data-module-slot></div>`
-      : `<div data-module-slot></div>`;
+    bodyEl.innerHTML = `${headerHtml}<div data-module-slot></div>`;
+    bindHelpButton();
     const slot = bodyEl.querySelector('[data-module-slot]');
     customRenderer(slot, state);
     return;
   }
 
-  bodyEl.innerHTML = renderPlaceholderTab(tabMeta, state, showHelp);
+  bodyEl.innerHTML = `${headerHtml}${renderPlaceholderTab(tabMeta, state)}`;
+  bindHelpButton();
+}
+
+function bindHelpButton() {
+  shadowRoot?.querySelector('[data-action="help"]')?.addEventListener('click', (e) => {
+    const targetId = e.currentTarget.dataset.value;
+    openHelpTab = openHelpTab === targetId ? null : targetId;
+    renderPanelBody(getState());
+  });
 }
 
 function renderShell(state, onHealthCheck) {
@@ -107,13 +117,6 @@ function bindEvents(onHealthCheck) {
       setActiveTab(btn.dataset.value);
     });
   });
-  shadowRoot.querySelectorAll('[data-action="help"]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const targetId = btn.dataset.value;
-      openHelpTab = openHelpTab === targetId ? null : targetId;
-      setActiveTab(targetId);
-    });
-  });
 
   shadowRoot.querySelector('[data-action="xray"]')?.addEventListener('click', toggleXray);
   shadowRoot.querySelector('[data-action="theme"]')?.addEventListener('click', toggleStudioTheme);
@@ -136,7 +139,7 @@ export function mountPanelShell(hostElement, options = {}) {
       updateHealthBadge(getState());
       return;
     }
-    if (keys.length && keys.every((k) => ['baseTokensCss', 'baseTokens', 'failedSections'].includes(k))) {
+    if (keys.length && keys.every((k) => ['baseTokensCss', 'baseTokens', 'failedSections', 'exportFormat', 'activeSectionId'].includes(k))) {
       return;
     }
     redraw();

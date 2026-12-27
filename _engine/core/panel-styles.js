@@ -106,16 +106,15 @@ export const PANEL_STYLES = `
 .sidebar.is-collapsed { transform: translateX(100%); }
 
 .tabs {
-  display: grid; grid-template-columns: repeat(5, 1fr);
-  border-bottom: 1px solid var(--st-border); background: var(--st-bg);
+  display: flex; align-items: stretch; width: 100%; box-sizing: border-box;
+  border-bottom: 1px solid var(--st-border); background: var(--st-bg); overflow: hidden;
 }
 
-.tab-wrap { position: relative; display: flex; align-items: stretch; }
-
 .tab {
-  flex: 1; border: 0; background: transparent; color: var(--st-muted);
-  font-family: inherit; font-size: 11px; font-weight: 600; padding: 10px 4px;
+  flex: 1; min-width: 0; border: 0; background: transparent; color: var(--st-muted);
+  font-family: inherit; font-size: 11.5px; font-weight: 600; padding: 10px 6px;
   cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; text-align: center; box-sizing: border-box;
 }
 
 .tab:hover { color: var(--st-text); }
@@ -123,16 +122,29 @@ export const PANEL_STYLES = `
   color: var(--st-accent); border-bottom-color: var(--st-accent); background: var(--st-surface);
 }
 
-.help-btn {
-  border: 0; background: transparent; color: var(--st-muted);
-  font-size: 10px; font-weight: 700; width: 16px; padding: 0; cursor: pointer;
+.panel-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding-bottom: 8px; border-bottom: 1px solid var(--st-border);
 }
 
-.help-btn:hover { color: var(--st-accent); }
+.panel-title {
+  margin: 0; font-size: 13px; font-weight: 700; color: var(--st-text); letter-spacing: 0.01em;
+}
+
+.help-btn {
+  width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+  border: 1px solid var(--st-border); background: var(--st-card); color: var(--st-muted);
+  font-family: inherit; font-size: 12px; font-weight: 700; padding: 0; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+
+.help-btn:hover, .help-btn.is-active {
+  color: var(--st-accent); border-color: var(--st-accent); background: var(--st-accent-bg);
+}
 
 .panel-body {
-  flex: 1; overflow-y: auto; padding: 16px;
-  display: flex; flex-direction: column; gap: 14px;
+  flex: 1; overflow-y: auto; padding: 14px 16px 18px;
+  display: flex; flex-direction: column; gap: 12px;
 }
 
 .tooltip-box {

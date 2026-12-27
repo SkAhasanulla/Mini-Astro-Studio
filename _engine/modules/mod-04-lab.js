@@ -1,11 +1,11 @@
-// Section Lab Helper Module: Free-Style vs Theme Lock, Lab Prompts & Standalone Export.
-import { fetchSectionHtml, getCachedSectionHtml } from '../core/preview-loader.js';
-import { getState, setLabThemeLock } from '../core/state.js';
+// Section Lab Helper Module: Free-Style vs Theme Lock, Lab Prompts & 2-Mode Export.
 import {
-  buildSectionExportHtml,
-  copyText,
-  downloadFile
-} from '../core/studio-helpers.js';
+  bindExportSwitch,
+  openExportMenu,
+  renderExportSwitchMarkup
+} from '../core/export-helper.js';
+import { getState, setLabThemeLock } from '../core/state.js';
+import { copyText } from '../core/studio-helpers.js';
 
 function buildNewLabPrompt() {
   return [
@@ -28,7 +28,7 @@ export function renderLabControlsMarkup(state) {
     <div class="card control-group" data-lab-controls>
       <div class="card-head">
         <h3>🧪 Section Lab Controls</h3>
-        <span class="badge-tag">Sandbox</span>
+        ${renderExportSwitchMarkup(state.exportFormat)}
       </div>
       <p>Header and footer stay hidden so you can test one section safely.</p>
       <div class="seg" style="display:grid;grid-template-columns:1fr 1fr;" role="group" aria-label="Lab style mode">
@@ -47,6 +47,8 @@ export function renderLabControlsMarkup(state) {
 }
 
 export function bindLabControls(container) {
+  bindExportSwitch(container);
+
   container.querySelectorAll('[data-lab-lock]').forEach((btn) => {
     btn.addEventListener('click', () => {
       setLabThemeLock(btn.dataset.labLock === 'true');
@@ -57,16 +59,11 @@ export function bindLabControls(container) {
     copyText(buildNewLabPrompt(), 'Copied Lab Section Prompt!');
   });
 
-  container.querySelector('[data-lab-action="export"]')?.addEventListener('click', async () => {
+  container.querySelector('[data-lab-action="export"]')?.addEventListener('click', (e) => {
     const state = getState();
     const labPage = state.siteConfig?.pages?.find((p) => p.isLab);
     const labSection = labPage?.sections?.[0];
     if (!labSection) return;
-    let raw = getCachedSectionHtml(labSection.file);
-    if (!raw && state.basePath) {
-      raw = await fetchSectionHtml(state.basePath, labSection.file);
-    }
-    const fileName = labSection.file.split('/').pop() || 'lab-section.html';
-    downloadFile(fileName, buildSectionExportHtml(labSection, raw), 'text/html;charset=utf-8');
+    openExportMenu(e.currentTarget, labSection, container.getRootNode());
   });
 }
