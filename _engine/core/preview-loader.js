@@ -73,27 +73,15 @@ function wrapSection(section, html) {
 
 function wirePreviewInteractions(doc, activeSlug) {
   doc.querySelectorAll('[data-page-link]').forEach((link) => {
-    const targetSlug = link.getAttribute('data-page-link');
-    if (targetSlug === activeSlug) link.classList.add('is-active');
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      doc.body.classList.remove('menu-open');
-      setPage(targetSlug);
-    });
+    if (link.getAttribute('data-page-link') === activeSlug) link.classList.add('is-active');
   });
-
-  const drawer = doc.querySelector('[data-drawer]');
-  const openBtn = doc.querySelector('[data-drawer-open]');
-  const closeBtn = doc.querySelector('[data-drawer-close]');
-  const setOpen = (open) => {
-    if (!drawer) return;
-    drawer.classList.toggle('is-open', open);
-    drawer.setAttribute('aria-hidden', String(!open));
-    openBtn?.setAttribute('aria-expanded', String(open));
-    doc.body.classList.toggle('menu-open', open);
-  };
-  openBtn?.addEventListener('click', () => setOpen(true));
-  closeBtn?.addEventListener('click', () => setOpen(false));
+  doc.addEventListener('click', (e) => {
+    const link = e.target.closest?.('[data-page-link]');
+    if (!link) return;
+    e.preventDefault();
+    doc.body.classList.remove('menu-open');
+    setPage(link.getAttribute('data-page-link'));
+  });
 }
 
 export async function renderPreview(frame, state) {
@@ -116,6 +104,11 @@ export async function renderPreview(frame, state) {
       fetchText(`${basePath}/styles/tokens.css`),
       fetchText(`${basePath}/styles/base.css`)
     ]);
+    const [runtimeJs, formsJs, widgetsJs] = await Promise.all([
+      fetchText(`${basePath}/scripts/site-runtime.js`).catch(() => ''),
+      fetchText(`${basePath}/scripts/forms-runtime.js`).catch(() => ''),
+      fetchText(`${basePath}/scripts/widgets-runtime.js`).catch(() => '')
+    ]);
     setState({ baseTokensCss: tokensCss, baseTokens: parseRootTokens(tokensCss) }, 'tokens:loaded');
 
     const header = shared.find((s) => s.id === 'SHARED-HEADER' && s.enabled);
@@ -133,12 +126,19 @@ export async function renderPreview(frame, state) {
       }
     }));
 
+    const widgetList = activePage.isLab ? [] : (config.widgets || []).filter((w) => w.enabled !== false);
+    const widgetsHtml = await Promise.all(widgetList.map((w) => fetchSectionHtml(basePath, w.file).catch(() => '')));
+    const widgetsMount = widgetsHtml.length ? `<div id="site-widgets-root">${widgetsHtml.join('\n')}</div>` : '';
+
     setState({ failedSections: failed }, 'sections:fetched');
     const title = escapeAttr(activePage.title || config.siteMeta?.title || 'Preview');
+    const contentBase = new URL(`${basePath}/content`, window.location.href).href;
+    const scripts = [runtimeJs, formsJs, widgetsJs].filter(Boolean).map((js) => `<script>${js}</script>`).join('');
+    const runtimeTag = `<script>window.__SITE_BASE__=${JSON.stringify(contentBase)};window.__ACTIVE_PAGE__=${JSON.stringify(activePage.slug)};</script>${scripts}`;
     const docHtml = `<!doctype html><html lang="en"><head>
 <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>${title}</title><style id="site-tokens">${tokensCss}</style><style id="site-base">${baseCss}</style>
-</head><body${xrayEnabled ? ' class="studio-xray"' : ''}>${loadedHtml.join('\n')}</body></html>`;
+</head><body${xrayEnabled ? ' class="studio-xray"' : ''}>${loadedHtml.join('\n')}${widgetsMount}${runtimeTag}</body></html>`;
 
     frame.onload = () => {
       const latest = getState();

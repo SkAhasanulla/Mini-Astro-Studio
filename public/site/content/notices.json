@@ -1,0 +1,38 @@
+[
+  {
+    "id": "N-01",
+    "title": "Spring Term Admission Now Open",
+    "date": "2026-12-26",
+    "category": "Admission",
+    "pinned": true,
+    "summary": "Applications for new students are open until January 18. Visit the office with school records to register.",
+    "pdfUrl": "#admission-guide"
+  },
+  {
+    "id": "N-02",
+    "title": "Final Exam Schedule Released",
+    "date": "2026-12-22",
+    "category": "Exam",
+    "pinned": false,
+    "summary": "Morning exams begin at 9:00 AM sharp. Students should bring their ID cards and arrive 15 minutes early.",
+    "pdfUrl": "#exam-schedule"
+  },
+  {
+    "id": "N-03",
+    "title": "Winter Break Office Hours",
+    "date": "2026-12-19",
+    "category": "Holiday",
+    "pinned": false,
+    "summary": "Classes pause for winter break from December 29 to January 3. The main desk remains open 10 AM to 2 PM.",
+    "pdfUrl": ""
+  },
+  {
+    "id": "N-04",
+    "title": "Library Book Return Reminder",
+    "date": "2026-12-15",
+    "category": "General",
+    "pinned": false,
+    "summary": "Please return borrowed textbooks before the end of term to avoid late fees and clear student records.",
+    "pdfUrl": ""
+  }
+]

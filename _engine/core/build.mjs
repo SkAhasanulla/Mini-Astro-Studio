@@ -28,30 +28,18 @@ function wrapSection(section, html) {
   return `<div data-sec="${id}" data-sec-name="${name}" data-sec-file="${file}" data-surface="${surface}">\n${html}\n</div>`;
 }
 
-const MOBILE_DRAWER_SCRIPT = `<script>
-(function () {
-  var drawer = document.querySelector('[data-drawer]');
-  var openBtn = document.querySelector('[data-drawer-open]');
-  var closeBtn = document.querySelector('[data-drawer-close]');
-  if (!drawer || !openBtn) return;
-  openBtn.addEventListener('click', function () {
-    drawer.classList.add('is-open');
-    drawer.setAttribute('aria-hidden', 'false');
-    openBtn.setAttribute('aria-expanded', 'true');
-    document.body.classList.add('menu-open');
-  });
-  if (closeBtn) {
-    closeBtn.addEventListener('click', function () {
-      drawer.classList.remove('is-open');
-      drawer.setAttribute('aria-hidden', 'true');
-      openBtn.setAttribute('aria-expanded', 'false');
-      document.body.classList.remove('menu-open');
-    });
+function copyFolderIfExists(srcDir, destDir) {
+  if (!fs.existsSync(srcDir)) return;
+  fs.mkdirSync(destDir, { recursive: true });
+  for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
+    const src = path.join(srcDir, entry.name);
+    const dest = path.join(destDir, entry.name);
+    if (entry.isDirectory()) copyFolderIfExists(src, dest);
+    else fs.copyFileSync(src, dest);
   }
-})();
-</script>`;
+}
 
-function buildPageHtml(page, config, sharedHeader, sharedFooter) {
+function buildPageHtml(page, config, sharedHeader, sharedFooter, widgetsHtml) {
   const pageTitle = escapeAttr(page.title || config.siteMeta?.title || 'Website');
   const pageDesc = escapeAttr(config.siteMeta?.description || '');
   const sectionsHtml = (page.sections || [])
@@ -70,6 +58,7 @@ function buildPageHtml(page, config, sharedHeader, sharedFooter) {
     : '';
 
   const bodyParts = [activeHeader, ...sectionsHtml, sharedFooter].filter(Boolean);
+  const widgetsBlock = widgetsHtml ? `\n<div id="site-widgets-root">\n${widgetsHtml}\n</div>` : '';
 
   return `<!doctype html>
 <html lang="en">
@@ -82,8 +71,10 @@ function buildPageHtml(page, config, sharedHeader, sharedFooter) {
   <link rel="stylesheet" href="./styles/base.css" />
 </head>
 <body>
-${bodyParts.join('\n\n')}
-${MOBILE_DRAWER_SCRIPT}
+${bodyParts.join('\n\n')}${widgetsBlock}
+<script src="./scripts/site-runtime.js" defer></script>
+<script src="./scripts/forms-runtime.js" defer></script>
+<script src="./scripts/widgets-runtime.js" defer></script>
 </body>
 </html>
 `;
@@ -101,7 +92,7 @@ function buildStaticSite() {
   fs.rmSync(DIST_DIR, { recursive: true, force: true });
   fs.mkdirSync(path.join(DIST_DIR, 'styles'), { recursive: true });
 
-  // Copy only approved static client CSS files.
+  // Copy only approved static client CSS, JSON content, and tiny runtime scripts.
   fs.copyFileSync(
     path.join(SITE_DIR, 'styles', 'tokens.css'),
     path.join(DIST_DIR, 'styles', 'tokens.css')
@@ -110,6 +101,8 @@ function buildStaticSite() {
     path.join(SITE_DIR, 'styles', 'base.css'),
     path.join(DIST_DIR, 'styles', 'base.css')
   );
+  copyFolderIfExists(path.join(SITE_DIR, 'content'), path.join(DIST_DIR, 'content'));
+  copyFolderIfExists(path.join(SITE_DIR, 'scripts'), path.join(DIST_DIR, 'scripts'));
 
   const headerMeta = config.shared?.find((s) => s.id === 'SHARED-HEADER' && s.enabled);
   const footerMeta = config.shared?.find((s) => s.id === 'SHARED-FOOTER' && s.enabled);
@@ -120,11 +113,15 @@ function buildStaticSite() {
   const sharedFooter = footerMeta
     ? wrapSection(footerMeta, readText(path.join(SITE_DIR, footerMeta.file)))
     : '';
+  const widgetsHtml = (config.widgets || [])
+    .filter((w) => w.enabled !== false && fs.existsSync(path.join(SITE_DIR, w.file)))
+    .map((w) => readText(path.join(SITE_DIR, w.file)))
+    .join('\n\n');
 
   // Compile only non-lab pages listed in site.config.json.
   const productionPages = (config.pages || []).filter((p) => !p.isLab && p.output);
   for (const page of productionPages) {
-    const html = buildPageHtml(page, config, sharedHeader, sharedFooter);
+    const html = buildPageHtml(page, config, sharedHeader, sharedFooter, widgetsHtml);
     fs.writeFileSync(path.join(DIST_DIR, page.output), html, 'utf8');
     console.log(`[build] Generated dist/${page.output}`);
   }

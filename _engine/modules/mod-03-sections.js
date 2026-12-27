@@ -111,23 +111,32 @@ function renderSectionsTab(container, state) {
     : shared.map((s) => renderRow(s, 0, 1)).join('') +
       pageSections.map((s, i) => renderRow(s, i, pageSections.length)).join('');
 
+  const widgets = state.siteConfig?.widgets || [];
+  const widgetById = new Map(widgets.map((w) => [w.id, w]));
+  const widgetsHtml = widgets.length
+    ? widgets.map((w) => `
+      <div class="sec-item">
+        <div class="sec-head"><strong>${escapeHtml(w.id)}: ${escapeHtml(w.name)}</strong><span class="badge-tag badge-muted">${w.enabled === false ? 'Off' : 'On'}</span></div>
+        <p style="margin:0;font-size:11px;color:var(--st-muted);">${escapeHtml(w.purpose || '')}</p>
+        <div class="btn-row" style="margin-top:2px">
+          <button type="button" class="btn btn-sm btn-accent" data-w-prev="${escapeHtml(w.id)}">👁️ Preview</button>
+          <button type="button" class="btn btn-sm" data-w-sp="${escapeHtml(w.id)}">🛡️ Safe Prompt</button>
+          <button type="button" class="btn btn-sm" data-w-exp="${escapeHtml(w.id)}">⬇️ Export</button>
+        </div>
+      </div>`).join('')
+    : '<p>No widgets registered in site.config.json.</p>';
+
   container.innerHTML = `
     <div class="mod-stack">
       ${isLab ? renderLabControlsMarkup(state) : ''}
       <div class="card control-group">
-        <div class="card-head">
-          <h3>${escapeHtml(page?.label || 'Page')} Sections</h3>
-          <span class="badge-tag badge-muted">${allList.length}</span>
-        </div>
+        <div class="card-head"><h3>${escapeHtml(page?.label || 'Page')} Sections</h3><span class="badge-tag badge-muted">${allList.length}</span></div>
         ${listHtml}
         <button type="button" class="btn btn-sm btn-accent" data-copy-config-prompt>✨ Copy Config Prompt</button>
       </div>
-      <div class="card">
-        <div class="card-head">
-          <h3>Popups & Floating Widgets</h3>
-          <span class="badge-tag">Preview Slot</span>
-        </div>
-        <p>Widgets ready for Step 4 (<code>public/site/widgets/</code>).</p>
+      <div class="card control-group">
+        <div class="card-head"><h3>Popups & Floating Widgets</h3><span class="badge-tag">${widgets.length}</span></div>
+        ${widgetsHtml}
       </div>
     </div>
   `;
@@ -136,37 +145,26 @@ function renderSectionsTab(container, state) {
 
   const onAll = (sel, evt, fn) => container.querySelectorAll(sel).forEach((el) => el.addEventListener(evt, () => fn(el)));
   onAll('[data-focus]', 'click', (el) => focusSectionInPreview(el.dataset.focus));
-  onAll('[data-toggle]', 'change', (el) => setSectionDraft(targetSlug, (d) => {
-    d.items[el.dataset.toggle] = { ...(d.items[el.dataset.toggle] || {}), enabled: el.checked };
-    return d;
-  }));
-  onAll('[data-surface]', 'change', (el) => setSectionDraft(targetSlug, (d) => {
-    d.items[el.dataset.surface] = { ...(d.items[el.dataset.surface] || {}), surface: el.value };
-    return d;
-  }));
+  onAll('[data-toggle]', 'change', (el) => setSectionDraft(targetSlug, (d) => { d.items[el.dataset.toggle] = { ...(d.items[el.dataset.toggle] || {}), enabled: el.checked }; return d; }));
+  onAll('[data-surface]', 'change', (el) => setSectionDraft(targetSlug, (d) => { d.items[el.dataset.surface] = { ...(d.items[el.dataset.surface] || {}), surface: el.value }; return d; }));
   onAll('[data-move]', 'click', (el) => {
-    const order = pageSections.map((s) => s.id);
-    const idx = order.indexOf(el.dataset.id);
-    const swap = el.dataset.move === 'up' ? idx - 1 : idx + 1;
+    const order = pageSections.map((s) => s.id), idx = order.indexOf(el.dataset.id), swap = el.dataset.move === 'up' ? idx - 1 : idx + 1;
     if (idx < 0 || swap < 0 || swap >= order.length) return;
     [order[idx], order[swap]] = [order[swap], order[idx]];
     setSectionDraft(targetSlug, (d) => ({ ...d, order }));
   });
-  onAll('[data-copy-id]', 'click', (el) => {
-    const s = byId.get(el.dataset.copyId);
-    if (s) copyText(`${s.id} | public/site/${s.file}`, `Copied ${s.id}!`);
+  onAll('[data-copy-id]', 'click', (el) => { const s = byId.get(el.dataset.copyId); if (s) copyText(`${s.id} | public/site/${s.file}`, `Copied ${s.id}!`); });
+  onAll('[data-safe-prompt]', 'click', (el) => { const s = byId.get(el.dataset.safePrompt); if (s) copyText(buildSafePrompt(s), 'Copied Safe Prompt!'); });
+  onAll('[data-export]', 'click', (el) => { const s = byId.get(el.dataset.export); if (s) exportSection(s); });
+  onAll('[data-w-prev]', 'click', (el) => {
+    const api = document.getElementById('preview-frame')?.contentWindow?.MiniAstroWidgets;
+    if (!api) { showToast('Open Home or Contact page first'); return; }
+    if (el.dataset.wPrev === 'WDG-01') api.previewPopup();
+    else api.previewHelp();
   });
-  onAll('[data-safe-prompt]', 'click', (el) => {
-    const s = byId.get(el.dataset.safePrompt);
-    if (s) copyText(buildSafePrompt(s), 'Copied Safe Prompt!');
-  });
-  onAll('[data-export]', 'click', (el) => {
-    const s = byId.get(el.dataset.export);
-    if (s) exportSection(s);
-  });
-  container.querySelector('[data-copy-config-prompt]')?.addEventListener('click', () => {
-    copyText(buildConfigPrompt(getState()), 'Copied Config Prompt!');
-  });
+  onAll('[data-w-sp]', 'click', (el) => { const w = widgetById.get(el.dataset.wSp); if (w) copyText(buildSafePrompt(w), 'Copied Safe Prompt!'); });
+  onAll('[data-w-exp]', 'click', (el) => { const w = widgetById.get(el.dataset.wExp); if (w) exportSection(w); });
+  container.querySelector('[data-copy-config-prompt]')?.addEventListener('click', () => copyText(buildConfigPrompt(getState()), 'Copied Config Prompt!'));
 }
 
 export function initSectionsModule() {

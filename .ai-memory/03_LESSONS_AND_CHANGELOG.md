@@ -21,6 +21,30 @@
 - Wired `Ctrl+Shift+D` (X-Ray) and `Ctrl+Shift+T` (Sidebar collapse), plus Shadow DOM toast notifications in `panel-shell.js` and `studio-boot.js`.
 - Kept `public/site/` and `client-admin/` 100% untouched (strict firewall respected).
 
+## Step 3 — Plug-and-Play Menu, Institutional Core Sections, Notice Board & Auto Event Status (Completed)
+- Created structured content layer inside `public/site/content/`: `menu.json` (`Northwind Academy`, `Academic` dropdown), `notices.json` (4 notices with pinned & PDF links), and `events.json` (1 completed, 1 running now, 1 upcoming 24 days out).
+- Built tiny pure vanilla JS runtime `public/site/scripts/site-runtime.js` for menu hydration, 80% right-side mobile drawer (`Escape`, backdrop, `body.menu-open`, submenu toggles), notice board rendering, and automatic event status badges.
+- Built institutional sections: `header.html` (crisp high-contrast links against `--header-bg`, dropdown, 80% drawer), `footer.html` (3-column footer), `01-hero.html` (2 CTAs + quick updates card), `02-notices.html` (`HOME-02`, muted surface), and `03-events.html` (`HOME-03`, light surface).
+- Updated `public/site/site.config.json` with `HOME-03` and a 1-line Easy English `purpose` field on every section entry.
+- **Minimal Core Hooks Used (Rule 3 Exception):**
+  - `_engine/core/preview-loader.js`: delegated `[data-page-link]` clicks (so hydrated menu links still switch pages), removed old duplicate drawer listener, and injected `window.__SITE_BASE__` + `site-runtime.js` before `</body>` in `frame.srcdoc`.
+  - `_engine/core/build.mjs`: whitelist-copied `public/site/content/` and `public/site/scripts/` into `dist/` and linked `<script src="./scripts/site-runtime.js" defer></script>`.
+
+## Step 4 — Contact Form Router, Announcement Popup, Floating Help Widget & Tab 4 (Completed)
+- Created `public/site/content/forms.json` (`both` provider, dynamic fields, placeholders) and `public/site/content/widgets.json` (`announcementPopup`, `floatingHelp`).
+- Created `public/site/sections/contact/02-contact-form.html` (`CONTACT-02`, muted surface, 2-column responsive layout, honeypot anti-spam, inline status banner, safe token fallbacks).
+- Created `public/site/widgets/popup-notice.html` (`WDG-01`, `z-index: 1100`, modal notice) and `public/site/widgets/floating-whatsapp.html` (`WDG-02`, `z-index: 1050`, inline SVG corner button + contact desks popover).
+- Created pure vanilla JS runtimes `public/site/scripts/forms-runtime.js` (Web3Forms/FormSubmit/WhatsApp/Both routing, Demo Mode guard for placeholders, Reply-To header fields, double-submit lock) and `public/site/scripts/widgets-runtime.js` (popup delay/daily cap/auto-close date, help popover, `window.MiniAstroWidgets` API).
+- Registered `CONTACT-02` and top-level `widgets` array (`WDG-01`, `WDG-02`) with `purpose` notes in `public/site/site.config.json`.
+- Created `_engine/modules/mod-04-forms.js` (Tab 4 Forms & Widgets live draft editor, dynamic fields add/remove/required toggle, live popup/help preview buttons, downloads, Safe Prompts).
+- Updated `_engine/core/preview-loader.js` (`#site-widgets-root`, injects `forms-runtime.js` & `widgets-runtime.js`), `_engine/core/studio-boot.js` (loads `mod-04-forms.js` & `runFullHealthChecks`), `_engine/modules/mod-03-sections.js` (live `WDG-01`/`WDG-02` list), `_engine/modules/mod-05-export.js` (removed temporary Tab 4 card + added `forms.json`/`widgets.json` health checks), and `_engine/core/build.mjs` (embeds enabled widgets and links both new runtimes in `dist/`).
+
+## Planned Polish Backlog
+1. Export 2-mode fix in `mod-03-xray.js` / `mod-03-sections.js`: `Vault Snippet (.html)` vs `Standalone Preview (.html)` embedding `tokens.css`, `base.css`, and `data-surface="..."` so exported HTML renders styled when opened standalone.
+2. Active Section clarity in `mod-03-sections.js`: highlight the currently selected section clearly in both list and canvas, and display each section's `purpose` field from `site.config.json`.
+3. Sidebar tab edge spacing check for the rightmost `Export ?` tab in `panel-shell.js`.
+
 ## Lessons Learned
 - Suppressing the Step 1 CSS pseudo-badge (`body.studio-xray [data-sec]::before`) via an injected `<style id="studio-xray-suppress">` inside `mod-03-xray.js` prevents duplicate badges while keeping `public/site/styles/base.css` untouched and keeping exported section HTML clean.
 - Skipping full Shadow DOM shell redraws on lightweight health/draft token updates preserves keyboard and color-picker focus while dragging sliders or colors.
+- Using event delegation for `[data-page-link]` in `preview-loader.js` ensures dynamically hydrated menu items from `menu.json` continue switching Studio pages cleanly without re-binding.

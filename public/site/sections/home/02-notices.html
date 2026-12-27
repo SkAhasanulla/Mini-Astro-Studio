@@ -1,0 +1,151 @@
+<style>
+  .na-notices {
+    padding: var(--section-padding) 0;
+    background-color: var(--surface-bg);
+    color: var(--text-body);
+  }
+
+  .na-sec-head {
+    max-width: 60ch;
+    margin-bottom: 32px;
+  }
+
+  .na-sec-head p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 1.02rem;
+  }
+
+  .na-notices-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .na-notice-card {
+    background-color: var(--surface-card);
+    border: 1px solid var(--surface-border);
+    border-radius: 10px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .na-notice-card.is-pinned {
+    border-color: var(--color-primary);
+    box-shadow: 0 6px 20px rgba(29, 78, 216, 0.08);
+  }
+
+  .na-notice-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+  }
+
+  .na-pin {
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .na-cat {
+    font-weight: 600;
+    color: var(--h2-color);
+    padding: 2px 8px;
+    border-radius: 4px;
+    background-color: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  }
+
+  .na-cat-exam { background-color: rgba(245, 158, 11, 0.16); color: #b45309; }
+  .na-cat-holiday { background-color: rgba(16, 185, 129, 0.16); color: #047857; }
+  .na-cat-admission { background-color: rgba(29, 78, 216, 0.14); color: #1e40af; }
+
+  .na-notice-date {
+    margin-left: auto;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .na-notice-card h3 {
+    margin: 0;
+    color: var(--h2-color);
+    font-size: 1.08rem;
+  }
+
+  .na-notice-card p {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--text-muted);
+    flex: 1;
+  }
+
+  .na-notice-pdf {
+    align-self: flex-start;
+    margin-top: 4px;
+    padding: 7px 14px;
+    border-radius: var(--btn-radius);
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+
+  .na-notice-pdf:hover {
+    background-color: var(--btn-bg-hover);
+  }
+
+  @media (max-width: 760px) {
+    .na-notices-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<section id="notices" class="na-notices">
+  <div class="container">
+    <div class="na-sec-head">
+      <h2>Notice Board</h2>
+      <p>Important announcements, exam dates, and admission reminders updated directly from notices.json.</p>
+    </div>
+
+    <div class="na-notices-grid" data-notices-slot>
+      <article class="na-notice-card is-pinned">
+        <div class="na-notice-top">
+          <span class="na-pin">Pinned</span>
+          <span class="na-cat na-cat-admission">Admission</span>
+          <span class="na-notice-date">2026-12-26</span>
+        </div>
+        <h3>Spring Term Admission Now Open</h3>
+        <p>Applications for new students are open until January 18. Visit the office with school records to register.</p>
+        <a href="#admission-guide" class="na-notice-pdf">Download PDF</a>
+      </article>
+      <article class="na-notice-card">
+        <div class="na-notice-top">
+          <span class="na-cat na-cat-exam">Exam</span>
+          <span class="na-notice-date">2026-12-22</span>
+        </div>
+        <h3>Final Exam Schedule Released</h3>
+        <p>Morning exams begin at 9:00 AM sharp. Students should bring their ID cards and arrive 15 minutes early.</p>
+        <a href="#exam-schedule" class="na-notice-pdf">Download PDF</a>
+      </article>
+      <article class="na-notice-card">
+        <div class="na-notice-top">
+          <span class="na-cat na-cat-holiday">Holiday</span>
+          <span class="na-notice-date">2026-12-19</span>
+        </div>
+        <h3>Winter Break Office Hours</h3>
+        <p>Classes pause for winter break from December 29 to January 3. The main desk remains open 10 AM to 2 PM.</p>
+      </article>
+      <article class="na-notice-card">
+        <div class="na-notice-top">
+          <span class="na-cat">General</span>
+          <span class="na-notice-date">2026-12-15</span>
+        </div>
+        <h3>Library Book Return Reminder</h3>
+        <p>Please return borrowed textbooks before the end of term to avoid late fees and clear student records.</p>
+      </article>
+    </div>
+  </div>
+</section>

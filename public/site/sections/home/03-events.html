@@ -1,0 +1,143 @@
+<style>
+  .na-events {
+    padding: var(--section-padding) 0;
+    background-color: var(--surface-bg);
+    color: var(--text-body);
+  }
+
+  .na-events-head {
+    max-width: 60ch;
+    margin-bottom: 32px;
+  }
+
+  .na-events-head p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 1.02rem;
+  }
+
+  .na-events-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .na-ev-card {
+    background-color: var(--surface-card);
+    border: 1px solid var(--surface-border);
+    border-radius: 10px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .na-ev-top {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .na-ev-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .na-ev-badge.is-upcoming {
+    background-color: rgba(14, 165, 233, 0.16);
+    color: #0369a1;
+  }
+
+  .na-ev-badge.is-running {
+    background-color: rgba(16, 185, 129, 0.18);
+    color: #047857;
+  }
+
+  .na-ev-badge.is-completed {
+    background-color: rgba(100, 116, 139, 0.18);
+    color: #475569;
+  }
+
+  [data-surface="dark"] .na-ev-badge.is-upcoming { color: #7dd3fc; }
+  [data-surface="dark"] .na-ev-badge.is-running { color: #6ee7b7; }
+  [data-surface="dark"] .na-ev-badge.is-completed { color: #cbd5e1; }
+
+  .na-ev-dates {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .na-ev-card h3 {
+    margin: 2px 0 0;
+    color: var(--h2-color);
+    font-size: 1.08rem;
+  }
+
+  .na-ev-loc {
+    margin: 0;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  .na-ev-desc {
+    margin: 0;
+    font-size: 0.93rem;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 860px) {
+    .na-events-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<section id="events" class="na-events">
+  <div class="container">
+    <div class="na-events-head">
+      <h2>Events Calendar</h2>
+      <p>Every event badge updates automatically against today&apos;s date using startDate and endDate from events.json.</p>
+    </div>
+
+    <div class="na-events-grid" data-events-slot>
+      <article class="na-ev-card" data-start="2026-12-24" data-end="2026-12-30">
+        <div class="na-ev-top">
+          <span class="na-ev-badge is-running" data-event-badge>Running Now</span>
+          <span class="na-ev-dates">2026-12-24 to 2026-12-30</span>
+        </div>
+        <h3>Winter Science &amp; Robotics Fair</h3>
+        <p class="na-ev-loc">Main Auditorium</p>
+        <p class="na-ev-desc">Student teams showcase live science projects, solar models, and simple robotics demos for families.</p>
+      </article>
+
+      <article class="na-ev-card" data-start="2027-01-20" data-end="2027-01-22">
+        <div class="na-ev-top">
+          <span class="na-ev-badge is-upcoming" data-event-badge>Upcoming</span>
+          <span class="na-ev-dates">2027-01-20 to 2027-01-22</span>
+        </div>
+        <h3>Annual Open House &amp; Campus Tour</h3>
+        <p class="na-ev-loc">North Campus Courtyard</p>
+        <p class="na-ev-desc">Prospective parents and students meet teachers, tour classrooms, and learn about spring programs.</p>
+      </article>
+
+      <article class="na-ev-card" data-start="2026-11-12" data-end="2026-11-14">
+        <div class="na-ev-top">
+          <span class="na-ev-badge is-completed" data-event-badge>Completed</span>
+          <span class="na-ev-dates">2026-11-12 to 2026-11-14</span>
+        </div>
+        <h3>Autumn Book Fair &amp; Reading Day</h3>
+        <p class="na-ev-loc">Central Library Hall</p>
+        <p class="na-ev-desc">A three-day celebration of reading with local authors, book exchanges, and storytelling hours.</p>
+      </article>
+    </div>
+  </div>
+</section>

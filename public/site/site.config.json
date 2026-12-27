@@ -1,7 +1,7 @@
 {
   "siteMeta": {
-    "title": "Northwind Studio",
-    "description": "Fast, clean static websites built with pure HTML and CSS."
+    "title": "Northwind Academy",
+    "description": "Clear, fast institutional website built with pure HTML, CSS, and modular vanilla JavaScript."
   },
   "enableAdmin": false,
   "shared": [
@@ -10,6 +10,7 @@
       "name": "Site Header",
       "file": "sections/shared/header.html",
       "surface": "light",
+      "purpose": "Main sticky navbar with dropdown menu and 80% mobile slide drawer.",
       "enabled": true
     },
     {
@@ -17,6 +18,7 @@
       "name": "Site Footer",
       "file": "sections/shared/footer.html",
       "surface": "dark",
+      "purpose": "Three-column footer with brand summary, quick links, and contact details.",
       "enabled": true
     }
   ],
@@ -24,7 +26,7 @@
     {
       "slug": "home",
       "label": "Home",
-      "title": "Home — Northwind Studio",
+      "title": "Home — Northwind Academy",
       "output": "index.html",
       "isLab": false,
       "sections": [
@@ -33,13 +35,23 @@
           "name": "Hero Banner",
           "file": "sections/home/01-hero.html",
           "surface": "dark",
+          "purpose": "Main welcome banner with two action buttons and quick campus updates.",
           "enabled": true
         },
         {
           "id": "HOME-02",
-          "name": "Feature Cards",
-          "file": "sections/home/02-highlights.html",
+          "name": "Notice Board",
+          "file": "sections/home/02-notices.html",
           "surface": "muted",
+          "purpose": "Shows pinned and recent school notices loaded from notices.json.",
+          "enabled": true
+        },
+        {
+          "id": "HOME-03",
+          "name": "Events Calendar",
+          "file": "sections/home/03-events.html",
+          "surface": "light",
+          "purpose": "Lists campus events with automatic Upcoming, Running Now, and Completed badges.",
           "enabled": true
         }
       ]
@@ -47,7 +59,7 @@
     {
       "slug": "contact",
       "label": "Contact",
-      "title": "Contact — Northwind Studio",
+      "title": "Contact — Northwind Academy",
       "output": "contact.html",
       "isLab": false,
       "sections": [
@@ -56,6 +68,15 @@
           "name": "Contact Info",
           "file": "sections/contact/01-contact-info.html",
           "surface": "light",
+          "purpose": "Displays email, office hours, and campus address details.",
+          "enabled": true
+        },
+        {
+          "id": "CONTACT-02",
+          "name": "Inquiry Form",
+          "file": "sections/contact/02-contact-form.html",
+          "surface": "muted",
+          "purpose": "Responsive 2-column inquiry form with email and WhatsApp routing.",
           "enabled": true
         }
       ]
@@ -72,9 +93,26 @@
           "name": "Section Lab Canvas",
           "file": "sections/lab/01-sandbox.html",
           "surface": "custom",
+          "purpose": "Isolated sandbox card for testing new sections safely.",
           "enabled": true
         }
       ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "WDG-01",
+      "name": "Announcement Popup",
+      "file": "widgets/popup-notice.html",
+      "purpose": "Modal notice card with delay, daily frequency cap, and auto-close date.",
+      "enabled": true
+    },
+    {
+      "id": "WDG-02",
+      "name": "Floating Help Widget",
+      "file": "widgets/floating-whatsapp.html",
+      "purpose": "Corner help button opening quick WhatsApp, phone, and email desk links.",
+      "enabled": true
     }
   ]
 }

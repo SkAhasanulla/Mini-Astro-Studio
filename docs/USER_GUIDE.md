@@ -84,6 +84,54 @@ Use **`Include Client Admin Panel`** (`OFF` = Static Only `dist/`, `ON` = Site +
 
 ---
 
+## 🧭 Plug-and-Play Menu, Notices & Auto Events (Step 3)
+
+Your website now loads its navigation, notices, and events from simple JSON files inside `public/site/content/`:
+
+- **`menu.json`** — Edit your brand name, top button label, main links, and the `Academic` dropdown menu without touching HTML.
+- **80% Right-Side Mobile Drawer** — On phones (`375px`), tap **`☰ Menu`** to open a smooth 80% wide right slide drawer with dark backdrop, expandable submenus, and `Escape` key closing.
+- **`notices.json`** — Add or update school notices (`General`, `Exam`, `Admission`, `Holiday`). Pinned notices appear first, and notices with a `pdfUrl` show a **`Download PDF`** button.
+- **`events.json`** — Set `startDate` and `endDate` (`YYYY-MM-DD`). The tiny `site-runtime.js` script updates each event badge automatically against today's date:
+  - **`Upcoming · X days left`** (blue)
+  - **`Running Now`** (green)
+  - **`Completed`** (gray)
+
+> 💡 **Tip:** Static fallback HTML stays inside every section file so search engines and browsers without JavaScript still read all content cleanly.
+
+📸 **[Screenshot: Desktop header with crisp links and open Academic dropdown]**
+
+📸 **[Screenshot: Mobile 375px view showing the 80% right-side slide drawer]**
+
+📸 **[Screenshot: Notice Board and Events Calendar showing all 3 auto-status badges]**
+
+---
+
+## ✉️ Contact Form Routing, 🪟 Popup & 💬 Floating Help (Step 4)
+
+Open the **`Forms`** tab (Tab 4) to customize your inquiry form, announcement popup, and corner help widget live without touching code:
+
+- **Form Provider Options (`public/site/content/forms.json`):**
+  - **`Web3Forms`:** Free access key from `web3forms.com`. Sends visitor `replyto` email cleanly so clicking **Reply** answers the visitor directly.
+  - **`FormSubmit`:** Zero-key email routing to your `destinationEmail` using `_replyto` so replies go straight to the visitor.
+  - **`WhatsApp Only`:** Formats all filled fields into a clean `wa.me` chat link.
+  - **`Email + WhatsApp Both`:** Shows both buttons side by side so visitors pick their favorite way to reach you.
+
+> 💡 **Tip:** While `destinationEmail` or `web3formsKey` still uses a placeholder, submitting the form shows a calm **Demo Mode** success notice instead of firing a broken request.
+
+- **🪟 Announcement Popup (`WDG-01`):** Edit the badge, title, auto-close date, and once-per-day toggle. Click **`👁️ Preview Popup`** to open it instantly (bypasses delay and daily limits) and press **`×`** or **`Escape`** to close.
+- **💬 Floating Help Widget (`WDG-02`):** Opens a crisp corner card listing direct WhatsApp, phone, and email desks from `widgets.json`. Click **`👁️ Toggle Help Card`** to preview it anytime.
+- **Safe Prompts & Export:** Download `forms.json` / `widgets.json`, copy locked Safe Prompts for `CONTACT-02`, `WDG-01`, or `WDG-02`, or export any widget as a clean portable `.html` snippet.
+
+> ⚠️ **Important:** Always run **Health Check** in Tab 5 (`Export`) before launch so placeholder emails, keys, WhatsApp numbers, or expired popup dates get flagged early.
+
+📸 **[Screenshot: Contact page CONTACT-02 showing 2-column form and Demo Mode notice]**
+
+📸 **[Screenshot: Tab 4 Forms panel in Dark mode with WDG-01 popup preview open]**
+
+📸 **[Screenshot: Floating Help Widget WDG-02 popover showing contact desks]**
+
+---
+
 ## 🛠️ Building Pure Static Files for Cloudflare Pages
 
 Run the zero-dependency builder script:
@@ -93,10 +141,10 @@ npm run build:site
 ```
 
 This creates pure static files inside `dist/`:
-- `dist/index.html`
-- `dist/contact.html`
-- `dist/styles/tokens.css`
-- `dist/styles/base.css`
+- `dist/index.html` & `dist/contact.html` (with enabled widgets embedded)
+- `dist/styles/` (`tokens.css`, `base.css`)
+- `dist/content/` (`menu.json`, `notices.json`, `events.json`, `forms.json`, `widgets.json`)
+- `dist/scripts/` (`site-runtime.js`, `forms-runtime.js`, `widgets-runtime.js`)
 
 All `_engine/`, `lab/`, `docs/`, and `.ai-memory/` files are stripped automatically.
 

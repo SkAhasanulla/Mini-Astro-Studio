@@ -8,7 +8,8 @@ import { initThemeModule } from '../modules/mod-01-theme.js';
 import { initLayoutModule } from '../modules/mod-02-layout.js';
 import { initSectionsModule } from '../modules/mod-03-sections.js';
 import { initXrayOverlay } from '../modules/mod-03-xray.js';
-import { initExportModule, runHealthChecks } from '../modules/mod-05-export.js';
+import { initFormsModule } from '../modules/mod-04-forms.js';
+import { initExportModule, runFullHealthChecks } from '../modules/mod-05-export.js';
 
 const VIEWPORT_WIDTHS = {
   desktop: '100%',
@@ -57,7 +58,7 @@ async function bootStudio() {
     try {
       await loadSiteConfig();
       await refreshPreview();
-      setTimeout(() => runHealthChecks(getState()), 120);
+      setTimeout(() => runFullHealthChecks(getState()), 120);
     } catch (error) {
       console.error('[Studio] Health check failed:', error);
     }
@@ -68,6 +69,7 @@ async function bootStudio() {
   initThemeModule();
   initLayoutModule();
   initSectionsModule();
+  initFormsModule();
   initExportModule();
   initXrayOverlay(previewFrame);
   syncHostLayout(getState());
@@ -76,7 +78,7 @@ async function bootStudio() {
   window.addEventListener('keydown', handleShortcut);
   bus.on('preview:ready', ({ frame }) => {
     frame.contentWindow?.addEventListener('keydown', handleShortcut);
-    runHealthChecks(getState());
+    runFullHealthChecks(getState());
   });
 
   // React to state events cleanly.
@@ -104,7 +106,7 @@ async function bootStudio() {
     getState,
     registerTabModule,
     refreshPreview,
-    runHealthChecks
+    runHealthChecks: runFullHealthChecks
   };
 }
 

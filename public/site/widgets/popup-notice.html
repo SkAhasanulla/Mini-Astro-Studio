@@ -1,0 +1,63 @@
+<style>
+  .na-pop-overlay {
+    position: fixed; inset: 0; z-index: 1100;
+    background: rgba(15, 23, 42, 0.62);
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .na-pop-overlay[hidden] { display: none; }
+  .na-pop-card {
+    position: relative; width: 100%; max-width: 460px;
+    background: var(--surface-card, #ffffff); color: var(--text-body, #334155);
+    border: 1px solid var(--surface-border, #cbd5e1); border-radius: 14px;
+    overflow: hidden; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+    font-family: var(--font-body, system-ui, sans-serif);
+  }
+  .na-pop-close {
+    position: absolute; top: 12px; right: 12px; width: 32px; height: 32px;
+    border-radius: 999px; border: 1px solid var(--surface-border, #cbd5e1);
+    background: var(--surface-card, #ffffff); color: var(--h2-color, #0f172a);
+    font-size: 18px; line-height: 1; cursor: pointer; display: inline-flex;
+    align-items: center; justify-content: center;
+  }
+  .na-pop-close:hover { border-color: var(--color-primary, #1d4ed8); }
+  .na-pop-img { width: 100%; max-height: 190px; object-fit: cover; display: block; }
+  .na-pop-img[hidden] { display: none; }
+  .na-pop-body { padding: 26px; }
+  .na-pop-badge {
+    display: inline-flex; padding: 3px 10px; border-radius: 999px;
+    background: color-mix(in srgb, var(--color-primary, #1d4ed8) 14%, transparent);
+    color: var(--color-primary, #1d4ed8); font-size: 0.78rem; font-weight: 700; margin-bottom: 10px;
+  }
+  .na-pop-title { margin: 0 0 10px; font-size: 1.4rem; line-height: 1.25; color: var(--h2-color, #0f172a); font-family: var(--font-heading, system-ui, sans-serif); }
+  .na-pop-msg { margin: 0 0 20px; font-size: 0.96rem; line-height: 1.55; color: var(--text-muted, #475569); }
+  .na-pop-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .na-pop-cta {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 11px 20px; border-radius: var(--btn-radius, 8px);
+    background: var(--btn-bg, #1d4ed8); color: var(--btn-text, #ffffff);
+    font-size: 0.92rem; font-weight: 600; text-decoration: none;
+  }
+  .na-pop-cta:hover { background: var(--btn-bg-hover, #1e40af); }
+  .na-pop-dismiss {
+    padding: 10px 14px; border-radius: var(--btn-radius, 8px);
+    border: 1px solid var(--surface-border, #cbd5e1); background: transparent;
+    color: var(--text-muted, #475569); font-size: 0.9rem; font-weight: 600; cursor: pointer;
+  }
+</style>
+
+<div class="na-pop-overlay" data-widget="announcement" hidden role="dialog" aria-modal="true" aria-labelledby="na-pop-heading">
+  <div class="na-pop-card">
+    <button type="button" class="na-pop-close" data-pop-close aria-label="Close announcement">×</button>
+    <img class="na-pop-img" data-pop-image src="" alt="" hidden />
+    <div class="na-pop-body">
+      <span class="na-pop-badge" data-pop-badge>Admission Open</span>
+      <h2 id="na-pop-heading" class="na-pop-title" data-pop-title>2027 Session Enrollment</h2>
+      <p class="na-pop-msg" data-pop-message>Applications are now open for the upcoming academic year. Contact our office for details.</p>
+      <div class="na-pop-actions">
+        <a href="contact.html" data-page-link="contact" class="na-pop-cta" data-pop-cta>Go to Contact</a>
+        <button type="button" class="na-pop-dismiss" data-pop-close data-pop-dismiss>Close</button>
+      </div>
+    </div>
+  </div>
+</div>

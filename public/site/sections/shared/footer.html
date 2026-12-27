@@ -1,62 +1,104 @@
 <style>
-  .nw-footer {
+  .na-footer {
     background-color: var(--footer-bg);
     color: var(--footer-text);
-    padding: 40px 0;
+    padding: 52px 0 28px;
     border-top: 1px solid var(--surface-border);
   }
 
-  .nw-footer-inner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
+  .na-footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 36px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.22);
   }
 
-  .nw-footer-brand {
-    font-family: var(--font-heading);
+  .na-footer h3 {
+    color: var(--footer-text);
     font-size: 1rem;
     font-weight: 700;
-    color: #f8fafc;
-    margin-bottom: 4px;
+    margin: 0 0 12px;
   }
 
-  .nw-footer-copy {
-    font-size: 0.9rem;
-    color: var(--text-muted);
+  .na-footer p {
+    margin: 0 0 8px;
+    font-size: 0.92rem;
+    color: var(--footer-text);
+    opacity: 0.86;
+    max-width: 40ch;
+  }
+
+  .na-footer-list {
+    list-style: none;
     margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 9px;
+    font-size: 0.92rem;
   }
 
-  .nw-footer-links {
+  .na-footer-list a {
+    color: var(--footer-text);
+    opacity: 0.86;
+    transition: opacity 140ms ease;
+  }
+
+  .na-footer-list a:hover {
+    opacity: 1;
+    text-decoration: underline;
+  }
+
+  .na-footer-bottom {
+    padding-top: 20px;
     display: flex;
-    align-items: center;
-    gap: 22px;
-    font-size: 0.9rem;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.86rem;
+    color: var(--footer-text);
+    opacity: 0.8;
   }
 
-  .nw-footer-links a {
-    color: var(--text-muted);
-    transition: color 150ms ease;
-    white-space: nowrap;
-  }
-
-  .nw-footer-links a:hover {
-    color: #ffffff;
+  @media (max-width: 780px) {
+    .na-footer-grid {
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
   }
 </style>
 
-<footer class="nw-footer">
-  <div class="container nw-footer-inner">
-    <div>
-      <div class="nw-footer-brand">Northwind Studio</div>
-      <p class="nw-footer-copy">Built with pure HTML and CSS for fast static hosting.</p>
+<footer class="na-footer">
+  <div class="container">
+    <div class="na-footer-grid">
+      <div>
+        <h3>Northwind Academy</h3>
+        <p>Clear learning, strong community values, and fast static web publishing powered by pure HTML and CSS.</p>
+      </div>
+
+      <div>
+        <h3>Quick Links</h3>
+        <ul class="na-footer-list">
+          <li><a href="index.html" data-page-link="home">Home</a></li>
+          <li><a href="#notices">Notices</a></li>
+          <li><a href="#events">Events Calendar</a></li>
+          <li><a href="contact.html" data-page-link="contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Contact Details</h3>
+        <ul class="na-footer-list">
+          <li>420 Maple Street, Portland, OR</li>
+          <li><a href="mailto:office@northwind-academy.example">office@northwind-academy.example</a></li>
+          <li>Mon – Fri · 8:30 AM – 4:30 PM</li>
+        </ul>
+      </div>
     </div>
-    <nav class="nw-footer-links" aria-label="Footer navigation">
-      <a href="index.html" data-page-link="home">Home</a>
-      <a href="contact.html" data-page-link="contact">Contact</a>
-      <span aria-hidden="true">·</span>
-      <span>© 2026 Northwind Studio</span>
-    </nav>
+
+    <div class="na-footer-bottom">
+      <span>© 2026 Northwind Academy. All rights reserved.</span>
+      <span>Built with pure HTML5, CSS3 &amp; modular vanilla JavaScript.</span>
+    </div>
   </div>
 </footer>
