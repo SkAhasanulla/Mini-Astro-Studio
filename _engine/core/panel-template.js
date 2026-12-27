@@ -44,7 +44,9 @@ export function renderToolbarMarkup(state) {
     : '<option value="home">Home</option><option value="contact">Contact</option>';
 
   const isLab = state.viewMode === 'lab';
-  const isError = state.healthStatus === 'error';
+  const healthClass = state.healthStatus === 'error'
+    ? 'is-error'
+    : (state.healthStatus === 'warning' ? 'is-warning' : '');
   const themeIcon = state.studioTheme === 'dark' ? '☀️' : '🌙';
   const themeLabel = state.studioTheme === 'dark' ? 'Light' : 'Dark';
 
@@ -71,7 +73,7 @@ export function renderToolbarMarkup(state) {
       </div>
 
       <div class="tb-group">
-        <button type="button" class="health ${isError ? 'is-error' : ''}" data-action="health" title="Click to re-check preview status">
+        <button type="button" class="health ${healthClass}" data-action="health" title="Click to re-check preview status">
           ${state.healthMessage}
         </button>
         <button type="button" class="btn" data-action="theme" title="Switch Studio light or dark theme">

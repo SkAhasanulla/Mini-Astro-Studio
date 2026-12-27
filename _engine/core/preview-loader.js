@@ -1,101 +1,111 @@
 // Smart base-path detector and isolated preview iframe loader.
-import { setHealth, setPage, setState } from './state.js';
+import { emit } from './bus.js';
+import { getState, setHealth, setPage, setState } from './state.js';
+import { applyDraftTokensToFrame, parseRootTokens } from './studio-helpers.js';
 
 const BASE_CANDIDATES = ['./site', './public/site'];
+const rawSectionCache = new Map();
 
 async function fetchText(url) {
   const response = await fetch(url, { cache: 'no-store' });
-  if (!response.ok) {
-    throw new Error(`HTTP ${response.status} for ${url}`);
-  }
+  if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);
   return response.text();
+}
+
+export function getCachedSectionHtml(filePath) {
+  return rawSectionCache.get(filePath) || '';
+}
+
+export async function fetchSectionHtml(basePath, filePath) {
+  const html = await fetchText(`${basePath}/${filePath}`);
+  rawSectionCache.set(filePath, html);
+  return html;
 }
 
 // Auto-detects whether client files live at ./site or ./public/site.
 export async function loadSiteConfig() {
   let lastError = null;
-
   for (const basePath of BASE_CANDIDATES) {
     try {
       const raw = await fetchText(`${basePath}/site.config.json`);
       const config = JSON.parse(raw);
-      setState({ siteConfig: config, basePath }, 'config:loaded');
+      setState(
+        { siteConfig: config, basePath, enableAdminDraft: Boolean(config.enableAdmin) },
+        'config:loaded'
+      );
       return { config, basePath };
     } catch (error) {
       lastError = error;
     }
   }
-
   setHealth('error', 'Config Missing', lastError);
   throw new Error(`Could not find site.config.json. Last error: ${lastError?.message}`);
 }
 
 function escapeAttr(value) {
   return String(value ?? '')
-    .replaceAll('&', '&amp;')
-    .replaceAll('"', '&quot;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;');
+    .replaceAll('&', '&amp;').replaceAll('"', '&quot;')
+    .replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+}
+
+export function getEffectiveSections(config, pageSlug, sectionDrafts = {}) {
+  const page = config?.pages?.find((p) => p.slug === pageSlug);
+  const draft = sectionDrafts[pageSlug] || {};
+  const mapItem = (s, isShared) => ({
+    ...s,
+    isShared,
+    enabled: draft.items?.[s.id]?.enabled ?? s.enabled !== false,
+    surface: draft.items?.[s.id]?.surface ?? s.surface ?? 'light'
+  });
+  const shared = (config?.shared || []).map((s) => mapItem(s, true));
+  const rawPage = (page?.sections || []).map((s) => mapItem(s, false));
+  const pageSections = Array.isArray(draft.order)
+    ? draft.order.map((id) => rawPage.find((s) => s.id === id)).filter(Boolean)
+        .concat(rawPage.filter((s) => !draft.order.includes(s.id)))
+    : rawPage;
+  return { shared, pageSections, page };
 }
 
 function wrapSection(section, html) {
-  const id = escapeAttr(section.id);
-  const name = escapeAttr(section.name);
-  const file = escapeAttr(section.file);
-  const surface = escapeAttr(section.surface || 'light');
-  return `<div data-sec="${id}" data-sec-name="${name}" data-sec-file="${file}" data-surface="${surface}">\n${html}\n</div>`;
-}
-
-function findActivePage(config, slug, viewMode) {
-  if (viewMode === 'lab') {
-    return config.pages.find((p) => p.isLab) || config.pages[0];
-  }
-  return config.pages.find((p) => p.slug === slug && !p.isLab) || config.pages[0];
+  const attrs = `data-sec="${escapeAttr(section.id)}" data-sec-name="${escapeAttr(section.name)}" data-sec-file="${escapeAttr(section.file)}" data-surface="${escapeAttr(section.surface || 'light')}"`;
+  return `<div ${attrs}>\n${html}\n</div>`;
 }
 
 function wirePreviewInteractions(doc, activeSlug) {
-  // Highlight current page link and route internal clicks through studio state.
   doc.querySelectorAll('[data-page-link]').forEach((link) => {
     const targetSlug = link.getAttribute('data-page-link');
-    if (targetSlug === activeSlug) {
-      link.classList.add('is-active');
-    }
-    link.addEventListener('click', (event) => {
-      event.preventDefault();
+    if (targetSlug === activeSlug) link.classList.add('is-active');
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
       doc.body.classList.remove('menu-open');
       setPage(targetSlug);
     });
   });
 
-  // Wire mobile menu drawer buttons inside the preview iframe.
   const drawer = doc.querySelector('[data-drawer]');
   const openBtn = doc.querySelector('[data-drawer-open]');
   const closeBtn = doc.querySelector('[data-drawer-close]');
-
-  if (drawer && openBtn) {
-    openBtn.addEventListener('click', () => {
-      drawer.classList.add('is-open');
-      drawer.setAttribute('aria-hidden', 'false');
-      openBtn.setAttribute('aria-expanded', 'true');
-      doc.body.classList.add('menu-open');
-    });
-  }
-
-  if (drawer && closeBtn) {
-    closeBtn.addEventListener('click', () => {
-      drawer.classList.remove('is-open');
-      drawer.setAttribute('aria-hidden', 'true');
-      if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
-      doc.body.classList.remove('menu-open');
-    });
-  }
+  const setOpen = (open) => {
+    if (!drawer) return;
+    drawer.classList.toggle('is-open', open);
+    drawer.setAttribute('aria-hidden', String(!open));
+    openBtn?.setAttribute('aria-expanded', String(open));
+    doc.body.classList.toggle('menu-open', open);
+  };
+  openBtn?.addEventListener('click', () => setOpen(true));
+  closeBtn?.addEventListener('click', () => setOpen(false));
 }
 
 export async function renderPreview(frame, state) {
   const { siteConfig: config, basePath, page, viewMode, xrayEnabled } = state;
   if (!frame || !config || !basePath) return;
 
-  const activePage = findActivePage(config, page, viewMode);
+  const targetSlug = viewMode === 'lab'
+    ? (config.pages.find((p) => p.isLab)?.slug || 'lab')
+    : page;
+  const { shared, pageSections, page: activePage } = getEffectiveSections(
+    config, targetSlug, state.sectionDrafts
+  );
   if (!activePage) {
     setHealth('error', 'Page Not Found');
     return;
@@ -106,46 +116,41 @@ export async function renderPreview(frame, state) {
       fetchText(`${basePath}/styles/tokens.css`),
       fetchText(`${basePath}/styles/base.css`)
     ]);
+    setState({ baseTokensCss: tokensCss, baseTokens: parseRootTokens(tokensCss) }, 'tokens:loaded');
 
-    const header = config.shared?.find((s) => s.id === 'SHARED-HEADER' && s.enabled);
-    const footer = config.shared?.find((s) => s.id === 'SHARED-FOOTER' && s.enabled);
-    const pageSections = (activePage.sections || []).filter((s) => s.enabled !== false);
+    const header = shared.find((s) => s.id === 'SHARED-HEADER' && s.enabled);
+    const footer = shared.find((s) => s.id === 'SHARED-FOOTER' && s.enabled);
+    const enabledSections = pageSections.filter((s) => s.enabled);
+    const list = activePage.isLab ? enabledSections : [header, ...enabledSections, footer].filter(Boolean);
 
-    const sectionsToLoad = activePage.isLab
-      ? pageSections
-      : [header, ...pageSections, footer].filter(Boolean);
+    const failed = [];
+    const loadedHtml = await Promise.all(list.map(async (section) => {
+      try {
+        return wrapSection(section, await fetchSectionHtml(basePath, section.file));
+      } catch (err) {
+        failed.push({ id: section.id, file: section.file, message: err.message });
+        return wrapSection(section, `<div style="padding:24px;border:1px solid #ef4444;color:#b91c1c;">Missing section: ${escapeAttr(section.file)}</div>`);
+      }
+    }));
 
-    const loadedHtml = await Promise.all(
-      sectionsToLoad.map(async (section) => {
-        const html = await fetchText(`${basePath}/${section.file}`);
-        return wrapSection(section, html);
-      })
-    );
-
-    const bodyClass = xrayEnabled ? ' class="studio-xray"' : '';
+    setState({ failedSections: failed }, 'sections:fetched');
     const title = escapeAttr(activePage.title || config.siteMeta?.title || 'Preview');
-
-    const docHtml = `<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${title}</title>
-  <style id="site-tokens">${tokensCss}</style>
-  <style id="site-base">${baseCss}</style>
-</head>
-<body${bodyClass}>
-  ${loadedHtml.join('\n')}
-</body>
-</html>`;
+    const docHtml = `<!doctype html><html lang="en"><head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>${title}</title><style id="site-tokens">${tokensCss}</style><style id="site-base">${baseCss}</style>
+</head><body${xrayEnabled ? ' class="studio-xray"' : ''}>${loadedHtml.join('\n')}</body></html>`;
 
     frame.onload = () => {
+      const latest = getState();
       if (frame.contentDocument) {
         wirePreviewInteractions(frame.contentDocument, activePage.slug);
+        const applyDrafts = !activePage.isLab || latest.labThemeLock;
+        applyDraftTokensToFrame(frame, latest.draftTokens, applyDrafts);
       }
+      emit('preview:ready', { frame, state: latest, page: activePage });
     };
     frame.srcdoc = docHtml;
-    setHealth('ok', 'Health OK');
+    if (failed.length) setHealth('warning', `${failed.length} Issue${failed.length > 1 ? 's' : ''}`);
   } catch (error) {
     console.error('[Preview Loader] Failed to render preview:', error);
     setHealth('error', 'Load Error', error);
@@ -154,6 +159,5 @@ export async function renderPreview(frame, state) {
 
 export function syncPreviewXray(frame, enabled) {
   const doc = frame?.contentDocument;
-  if (!doc?.body) return;
-  doc.body.classList.toggle('studio-xray', Boolean(enabled));
+  if (doc?.body) doc.body.classList.toggle('studio-xray', Boolean(enabled));
 }
